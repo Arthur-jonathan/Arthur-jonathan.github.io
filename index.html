@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101522">
+    <meta name="theme-color" content="#1b2438">
     <meta
       name="description"
       content="Portfólio 3D interativo de Arthur Lima: estudante de ADS na FATEC Guarulhos, técnico em Automação Industrial pelo IFSP e Operador de Montagem Jr. na Garrett."
     >
-    <title>Arthur Lima | Portfólio 3D</title>
+    <title>Arthur Lima | Sala de Estudo 3D</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
 
@@ -26,11 +26,16 @@
       <button class="wordmark" id="btn-home" type="button" aria-label="Voltar à visão geral">
         AL<span>.</span>
       </button>
+
       <div class="hud-status">
         <span class="status-dot" aria-hidden="true"></span>
         <span>Aberto a estágio e vagas júnior</span>
       </div>
+
       <div class="hud-links">
+        <button class="lamp-toggle active" id="btn-lamp" type="button" aria-pressed="true" title="Ligar ou desligar a luminária da mesa">
+          Luminária: ON
+        </button>
         <a href="https://github.com/Arthur-jonathan" target="_blank" rel="noreferrer">GitHub ↗</a>
         <a class="nav-contact" href="https://www.linkedin.com/in/arthur-lima-b64a532a5/" target="_blank" rel="noreferrer">
           LinkedIn <span>↗</span>
@@ -38,23 +43,25 @@
       </div>
     </header>
 
-    <main id="scene-wrapper" aria-label="Ambiente 3D interativo do portfólio">
+    <main id="scene-wrapper" aria-label="Sala de estudo 3D interativa do portfólio">
       <div id="scene-container"></div>
-      <div id="labels-layer" aria-hidden="false"></div>
+      <div id="labels-layer"></div>
 
       <p class="scene-hint" id="scene-hint">
-        Arraste para girar · Role para dar zoom · Clique em uma estação
+        Arraste para girar · Role para zoom · Clique em uma estação · Use ← → para navegar nos itens
       </p>
 
       <div class="fallback-banner" id="fallback-banner" hidden></div>
     </main>
 
-    <nav class="station-dock" aria-label="Estações do ambiente 3D">
-      <button type="button" class="dock-btn active" data-station="overview">Visão geral</button>
+    <nav class="station-dock" aria-label="Estações da sala de estudo">
+      <button type="button" class="dock-btn active" data-station="overview">Sala</button>
       <button type="button" class="dock-btn" data-station="perfil">Perfil</button>
       <button type="button" class="dock-btn" data-station="web">PC · Web</button>
       <button type="button" class="dock-btn" data-station="mobile">Celular</button>
-      <button type="button" class="dock-btn" data-station="maquina">Máquina</button>
+      <button type="button" class="dock-btn" data-station="maquina">Bancada</button>
+      <button type="button" class="dock-btn" data-station="diplomas">Diplomas</button>
+      <button type="button" class="dock-btn" data-station="certificados">Certificados</button>
     </nav>
 
     <aside class="detail-drawer" id="detail-drawer" aria-live="polite" hidden>

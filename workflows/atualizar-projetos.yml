@@ -1,0 +1,73 @@
+name: Atualizar projetos.json pelas imagens
+
+on:
+  push:
+    paths:
+      - 'assets/web/**'
+      - 'assets/mobile/**'
+      - 'assets/diplomas/**'
+      - 'assets/certificados/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Adicionar novas imagens em projetos.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const file = "projetos.json";
+            const data = fs.existsSync(file)
+              ? JSON.parse(fs.readFileSync(file, "utf8"))
+              : { web: [], mobile: [], diplomas: [], certificados: [] };
+
+            const exts = /\.(png|jpe?g|webp|gif)$/i;
+            const meta = {
+              web: { tag: "Web", desc: "Projeto web adicionado automaticamente pela pasta de imagens.", btn: "Ver no GitHub ↗", url: "https://github.com/Arthur-jonathan" },
+              mobile: { tag: "Mobile", desc: "Aplicativo mobile adicionado automaticamente pela pasta de imagens.", btn: "Ver no GitHub ↗", url: "https://github.com/Arthur-jonathan" },
+              diplomas: { tag: "Diploma", desc: "Diploma adicionado automaticamente pela pasta de imagens.", btn: "Abrir diploma ↗", url: "" },
+              certificados: { tag: "Certificado", desc: "Certificado adicionado automaticamente pela pasta de imagens.", btn: "Ver certificado ↗", url: "" }
+            };
+
+            for (const cat of Object.keys(meta)) {
+              const dir = path.join("assets", cat);
+              if (!fs.existsSync(dir)) continue;
+              data[cat] = Array.isArray(data[cat]) ? data[cat] : [];
+              for (const name of fs.readdirSync(dir).sort()) {
+                if (!exts.test(name)) continue;
+                const rel = `assets/${cat}/${name}`;
+                if (data[cat].some((p) => p.imagem === rel)) continue;
+                const slug = name.replace(exts, "");
+                const titulo = slug
+                  .replace(/[-_]+/g, " ")
+                  .replace(/\b\w/g, (l) => l.toUpperCase());
+                data[cat].push({
+                  id: slug.toLowerCase(),
+                  titulo,
+                  descricao: meta[cat].desc,
+                  imagem: rel,
+                  detalhes: [],
+                  tags: [meta[cat].tag],
+                  url: meta[cat].url,
+                  labelBotao: meta[cat].btn
+                });
+              }
+            }
+            fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
+          '
+
+      - name: Salvar alterações no repositório
+        run: |
+          git diff --quiet projetos.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projetos.json
+          git commit -m "chore: atualiza projetos.json com novas imagens"
+          git push
