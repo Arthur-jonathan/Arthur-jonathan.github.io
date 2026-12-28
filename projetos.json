@@ -1,0 +1,59 @@
+{
+  "web": [
+    {
+      "id": "site-by-lari",
+      "titulo": "Site by Lari",
+      "descricao": "Portfólio web para filmmaker com galerias de fotos e vídeos, coleções públicas e acesso protegido para clientes.",
+      "imagem": "assets/lari-facioli.jpg",
+      "detalhes": [
+        ["Linguagens", "Java 17, HTML, CSS e JavaScript"],
+        ["Aplicação", "Spring Boot, Thymeleaf e Docker"],
+        ["Dados", "MySQL com Spring Data JPA e mídia via Google Drive API"]
+      ],
+      "tags": ["Java", "Spring Boot", "MySQL", "Google Drive API"],
+      "url": "https://sitebylari.onrender.com/",
+      "labelBotao": "Ver site ↗"
+    },
+    {
+      "id": "casamento-arthur-alicia",
+      "titulo": "Casamento Arthur & Alícia",
+      "descricao": "Site comemorativo criado para reunir informações da celebração, lista de presentes e confirmação de presença em uma experiência digital.",
+      "imagem": "assets/casal-arthur-alicia.jpg",
+      "detalhes": [
+        ["Linguagens", "HTML, CSS e JavaScript"],
+        ["Projeto", "Interface web responsiva com interações no navegador"]
+      ],
+      "tags": ["HTML", "CSS", "JavaScript"],
+      "url": "https://github.com/Arthur-jonathan/casamento_Alicia-Arthur.com",
+      "labelBotao": "Ver repositório ↗"
+    }
+  ],
+  "mobile": [
+    {
+      "id": "ecoscan",
+      "titulo": "EcoScan",
+      "descricao": "Aplicativo Android com leitura de código de barras e avaliação de impacto ambiental e saúde por categoria, desenvolvido para Mostra de Conhecimento.",
+      "imagem": "assets/mobile/ecoscan.png",
+      "detalhes": [
+        ["Plataforma", "Android Studio (Java)"],
+        ["Banco", "SQLite local"]
+      ],
+      "tags": ["Android", "Java", "SQLite"],
+      "url": "https://github.com/Arthur-jonathan",
+      "labelBotao": "Ver no GitHub ↗"
+    },
+    {
+      "id": "quiz-bandeiras",
+      "titulo": "Quiz das Bandeiras",
+      "descricao": "Jogo mobile de perguntas e respostas em múltiplas activities com contagem de pontuação e assets visuais próprios.",
+      "imagem": "assets/mobile/quiz-bandeiras.png",
+      "detalhes": [
+        ["Plataforma", "Android Studio (Java)"],
+        ["Recursos", "Múltiplas telas e controle de pontuação"]
+      ],
+      "tags": ["Android", "Java", "UI Mobile"],
+      "url": "https://github.com/Arthur-jonathan",
+      "labelBotao": "Ver no GitHub ↗"
+    }
+  ]
+}

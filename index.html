@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <meta
+      name="description"
+      content="Portfólio 3D interativo de Arthur Lima: estudante de ADS na FATEC Guarulhos, técnico em Automação Industrial pelo IFSP e Operador de Montagem Jr. na Garrett."
+    >
+    <title>Arthur Lima | Portfólio 3D</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="hud-header">
+      <button class="wordmark" id="btn-home" type="button" aria-label="Voltar à visão geral">
+        AL<span>.</span>
+      </button>
+      <div class="hud-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Aberto a estágio e vagas júnior</span>
+      </div>
+      <div class="hud-links">
+        <a href="https://github.com/Arthur-jonathan" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="nav-contact" href="https://www.linkedin.com/in/arthur-lima-b64a532a5/" target="_blank" rel="noreferrer">
+          LinkedIn <span>↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="scene-wrapper" aria-label="Ambiente 3D interativo do portfólio">
+      <div id="scene-container"></div>
+      <div id="labels-layer" aria-hidden="false"></div>
+
+      <p class="scene-hint" id="scene-hint">
+        Arraste para girar · Role para dar zoom · Clique em uma estação
+      </p>
+
+      <div class="fallback-banner" id="fallback-banner" hidden></div>
+    </main>
+
+    <nav class="station-dock" aria-label="Estações do ambiente 3D">
+      <button type="button" class="dock-btn active" data-station="overview">Visão geral</button>
+      <button type="button" class="dock-btn" data-station="perfil">Perfil</button>
+      <button type="button" class="dock-btn" data-station="web">PC · Web</button>
+      <button type="button" class="dock-btn" data-station="mobile">Celular</button>
+      <button type="button" class="dock-btn" data-station="maquina">Máquina</button>
+    </nav>
+
+    <aside class="detail-drawer" id="detail-drawer" aria-live="polite" hidden>
+      <div class="drawer-header">
+        <span class="eyebrow" id="drawer-eyebrow">ESTAÇÃO</span>
+        <button class="drawer-close" id="drawer-close" type="button" aria-label="Fechar painel">×</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
