@@ -14,12 +14,13 @@ const PROFILE_DATA = {
   titulo: 'Arthur <span>Lima</span>',
   imagem: 'assets/arthur-lima.jpg',
   resumo:
-    'Estudante do 5º semestre de <strong>Análise e Desenvolvimento de Sistemas na FATEC Guarulhos</strong> (2025–2027) e técnico em <strong>Automação Industrial pelo IFSP</strong> (2023–2024). Conecto vivência em processos industriais à tecnologia, análise de dados e melhoria contínua.',
+    'Estudante do 5º semestre de <strong>Análise e Desenvolvimento de Sistemas na FATEC Guarulhos</strong> (2025–2027) e técnico em <strong>Automação Industrial pelo IFSP</strong>, com mais de 2 anos de vivência prática em manufatura automotiva na Garrett.',
   objetivo:
-    'Em busca de estágio ou vaga júnior em TI (exceto help desk), com foco em desenvolvimento de software, análise de dados, governança de TI, mapeamento de processos e automação.',
-  tags: ['Java', 'Spring Boot', 'C#', 'SQL', 'Excel / VBA', 'JavaScript', 'Git / GitHub', 'Scrum', '5S / 5W2H'],
-  url: 'https://www.linkedin.com/in/arthur-lima-b64a532a5/',
-  labelBotao: 'Vamos conversar ↗'
+    'Uno engenharia de software — APIs REST em Java/Spring Boot, aplicativos Android nativos e soluções IoT — à visão sistêmica de processos e qualidade (5S, 5W2H, Kaizen). Aberto a estágio ou posição júnior em Desenvolvimento de Software, Dados, Sistemas ou Automação.',
+  tags: ['Java 17', 'Spring Boot', 'APIs REST', 'SQL / MySQL', 'C#', 'Android', 'Docker', 'Three.js', 'Git / GitHub', 'Scrum', 'IoT / 5S'],
+  url: 'https://www.linkedin.com/in/arthur-jonathan-lima/',
+  githubUrl: 'https://github.com/Arthur-jonathan',
+  labelBotao: 'LinkedIn ↗'
 };
 
 const MACHINE_DATA = {
@@ -90,7 +91,7 @@ const DEFAULT_PROJECTS = {
       id: 'diploma-ifsp-automacao',
       titulo: 'Técnico em Automação Industrial',
       descricao: 'Formação técnica concluída no Instituto Federal de São Paulo (IFSP).',
-      imagem: 'assets/diplomas/ifsp-automacao.png',
+      imagem: 'assets/diplomas/ifsp-automacao.svg',
       detalhes: [
         ['Instituição', 'IFSP'],
         ['Período', '2023 — 2024'],
@@ -104,7 +105,7 @@ const DEFAULT_PROJECTS = {
       id: 'diploma-fatec-ads',
       titulo: 'Análise e Desenvolvimento de Sistemas',
       descricao: 'Graduação tecnológica (5º semestre) na FATEC Guarulhos.',
-      imagem: 'assets/diplomas/fatec-ads.png',
+      imagem: 'assets/diplomas/fatec-ads.svg',
       detalhes: [
         ['Instituição', 'FATEC Guarulhos'],
         ['Período', '2025 — 2027'],
@@ -120,7 +121,7 @@ const DEFAULT_PROJECTS = {
       id: 'cert-scrum-fatec',
       titulo: 'Gestão Ágil de Projetos (Scrum)',
       descricao: 'Aplicação prática do framework Scrum em equipe multidisciplinar na FATEC.',
-      imagem: 'assets/certificados/scrum-fatec.png',
+      imagem: 'assets/certificados/scrum-fatec.svg',
       detalhes: [
         ['Instituição', 'FATEC Guarulhos'],
         ['Ano', '2025']
@@ -3466,6 +3467,8 @@ function openDrawerForStation(stationId) {
       ${renderTags(PROFILE_DATA.tags)}
       <div class="drawer-actions">
         <a class="btn-accent" href="${escapeHtml(PROFILE_DATA.url)}" target="_blank" rel="noreferrer">${escapeHtml(PROFILE_DATA.labelBotao)}</a>
+        <a class="btn-outline" href="${escapeHtml(PROFILE_DATA.githubUrl)}" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="btn-outline" href="demos/index.html" target="_blank" rel="noreferrer">Demos ▶</a>
       </div>
     `;
   } else if (stationId === 'maquina') {
@@ -3769,3 +3772,11 @@ document.addEventListener('visibilitychange', () => {
 
 loadProjects();
 renderer.setAnimationLoop(animate);
+
+const sceneLoader = document.getElementById('scene-loader');
+if (sceneLoader) {
+  requestAnimationFrame(() => {
+    sceneLoader.classList.add('is-hidden');
+    setTimeout(() => sceneLoader.remove(), 450);
+  });
+}

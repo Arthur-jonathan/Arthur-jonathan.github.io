@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1c2740"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd494"/>
+      <stop offset="100%" stop-color="#c1f17b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="900" fill="url(#bg)"/>
+  <rect x="44" y="44" width="1192" height="812" rx="22" fill="none" stroke="url(#gold)" stroke-width="3" stroke-opacity="0.55"/>
+  <rect x="64" y="64" width="1152" height="772" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <circle cx="1080" cy="180" r="180" fill="#c1f17b" opacity="0.06"/>
+  <circle cx="210" cy="700" r="200" fill="#38bdf8" opacity="0.06"/>
+  <rect x="108" y="108" width="320" height="44" rx="22" fill="#c1f17b" fill-opacity="0.12" stroke="#c1f17b" stroke-opacity="0.45"/>
+  <text x="136" y="137" fill="#c1f17b" font-family="Consolas, monospace" font-size="20" font-weight="700">DIPLOMA TÉCNICO · CONCLUÍDO</text>
+  <text x="108" y="242" fill="#ffd494" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="2">INSTITUTO FEDERAL DE SÃO PAULO (IFSP)</text>
+  <text x="108" y="330" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="800">Técnico em Automação</text>
+  <text x="108" y="398" fill="#c1f17b" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="800">Industrial</text>
+  <line x1="108" y1="444" x2="540" y2="444" stroke="url(#gold)" stroke-width="3"/>
+  <text x="108" y="502" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="26">Conferido a <tspan fill="#ffffff" font-weight="700">Arthur Lima</tspan></text>
+  <text x="108" y="556" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="22">Sistemas Eletroeletrônicos · CLP · Microcontroladores · Linguagem C · AutoCAD</text>
+  <rect x="108" y="616" width="210" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="132" y="647" fill="#e2e8f0" font-family="Consolas, monospace" font-size="20" font-weight="700">CLP &amp; IoT</text>
+  <rect x="336" y="616" width="220" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="364" y="647" fill="#e2e8f0" font-family="Consolas, monospace" font-size="20" font-weight="700">Linguagem C</text>
+  <rect x="574" y="616" width="240" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="602" y="647" fill="#e2e8f0" font-family="Consolas, monospace" font-size="20" font-weight="700">Qualidade 5S</text>
+</svg>

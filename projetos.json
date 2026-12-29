@@ -224,7 +224,7 @@
       "id": "diploma-ifsp-automacao",
       "titulo": "Técnico em Automação Industrial",
       "descricao": "Formação técnica concluída no Instituto Federal de São Paulo (IFSP), abrangendo lógica de programação, eletricidade, eletrônica, CLP básico e linguagem C.",
-      "imagem": "assets/diplomas/ifsp-automacao.png",
+      "imagem": "assets/diplomas/ifsp-automacao.svg",
       "detalhes": [
         [
           "Instituição",
@@ -252,7 +252,7 @@
       "id": "diploma-fatec-ads",
       "titulo": "Tecnólogo em Análise e Desenvolvimento de Sistemas",
       "descricao": "Graduação tecnológica (5º semestre) na FATEC Guarulhos com foco em engenharia de software, banco de dados, UML, redes e metodologias ágeis.",
-      "imagem": "assets/diplomas/fatec-ads.png",
+      "imagem": "assets/diplomas/fatec-ads.svg",
       "detalhes": [
         [
           "Instituição",
@@ -282,7 +282,7 @@
       "id": "cert-scrum-fatec",
       "titulo": "Gestão Ágil de Projetos (Scrum)",
       "descricao": "Atuação prática em equipe de 11 integrantes na aplicação do framework Scrum com planejamento de sprints, divisão de tarefas e melhoria contínua.",
-      "imagem": "assets/certificados/scrum-fatec.png",
+      "imagem": "assets/certificados/scrum-fatec.svg",
       "detalhes": [
         [
           "Instituição",
@@ -309,7 +309,7 @@
       "id": "cert-excel-sql",
       "titulo": "Análise de Dados com Excel / VBA e SQL",
       "descricao": "Organização de planilhas, relatórios automatizados com VBA e consultas SQL voltadas para análise de indicadores e controles internos.",
-      "imagem": "assets/certificados/excel-sql.png",
+      "imagem": "assets/certificados/excel-sql.svg",
       "detalhes": [
         [
           "Área",

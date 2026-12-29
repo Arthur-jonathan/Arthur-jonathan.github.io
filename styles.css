@@ -38,6 +38,78 @@ body {
   height: 100%;
 }
 
+.scene-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(56, 189, 248, 0.16), transparent 45%),
+    radial-gradient(ellipse at 75% 80%, rgba(193, 241, 123, 0.12), transparent 45%),
+    var(--background);
+  transition: opacity 400ms ease, visibility 400ms ease;
+}
+
+.scene-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.6rem 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(18, 25, 40, 0.85);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.loader-mark {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.09em;
+  color: var(--text);
+}
+
+.loader-mark span {
+  color: var(--accent);
+}
+
+.loader-text {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.loader-bar {
+  width: 180px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.loader-bar span {
+  display: block;
+  width: 48%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, var(--accent));
+  animation: loaderSlide 1.15s ease-in-out infinite;
+}
+
+@keyframes loaderSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(230%); }
+}
+
 #scene-container {
   position: absolute;
   inset: 0;

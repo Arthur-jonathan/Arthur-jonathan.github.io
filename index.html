@@ -6,11 +6,26 @@
     <meta name="theme-color" content="#131a29">
     <meta
       name="description"
-      content="Portfólio 3D interativo de Arthur Lima: estudante de ADS na FATEC Guarulhos, técnico em Automação Industrial pelo IFSP e Operador de Montagem Jr. na Garrett."
+      content="Portfólio 3D interativo de Arthur Lima — Desenvolvedor Java & Full-Stack (Spring Boot, APIs REST, Android, SQL, IoT), estudante de ADS na FATEC Guarulhos e Técnico em Automação Industrial pelo IFSP."
     >
-    <title>Arthur Lima | Sala de Estudo 3D</title>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthur-jonathan.github.io/">
+    <meta property="og:title" content="Arthur Lima | Portfólio 3D Interativo · Java &amp; Full-Stack">
+    <meta
+      property="og:description"
+      content="Explore a sala de estudo em 3D com projetos reais em Java/Spring Boot, Android nativo, IoT (Arduino + Java), demos interativas no navegador e trajetória técnica."
+    >
+    <meta property="og:image" content="https://arthur-jonathan.github.io/assets/og-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arthur Lima | Portfólio 3D Interativo">
+    <meta
+      name="twitter:description"
+      content="Projetos reais em Java 17, Spring Boot, APIs REST, Android, IoT e Three.js com demos testáveis direto no navegador."
+    >
+    <meta name="twitter:image" content="https://arthur-jonathan.github.io/assets/og-preview.png">
+    <title>Arthur Lima | Portfólio 3D Interativo</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=5">
 
     <script type="importmap">
       {
@@ -41,13 +56,20 @@
         </button>
         <a href="demos/index.html" target="_blank" rel="noreferrer">Demos ▶</a>
         <a href="https://github.com/Arthur-jonathan" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="nav-contact" href="https://www.linkedin.com/in/arthur-lima-b64a532a5/" target="_blank" rel="noreferrer">
+        <a class="nav-contact" href="https://www.linkedin.com/in/arthur-jonathan-lima/" target="_blank" rel="noreferrer">
           LinkedIn <span>↗</span>
         </a>
       </div>
     </header>
 
     <main id="scene-wrapper" aria-label="Sala de estudo 3D interativa do portfólio">
+      <div class="scene-loader" id="scene-loader" aria-live="polite">
+        <div class="loader-card">
+          <div class="loader-mark">AL<span>.</span></div>
+          <p class="loader-text">Preparando a sala de estudo 3D…</p>
+          <div class="loader-bar"><span></span></div>
+        </div>
+      </div>
       <div id="scene-container"></div>
       <div id="labels-layer"></div>
 
@@ -76,6 +98,6 @@
       <div class="drawer-body" id="drawer-body"></div>
     </aside>
 
-    <script type="module" src="app.js?v=4"></script>
+    <script type="module" src="app.js?v=5"></script>
   </body>
 </html>
