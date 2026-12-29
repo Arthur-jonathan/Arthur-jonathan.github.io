@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Central de Demos Interativas | Arthur Lima</title>
+  <title>Central de Demos &amp; APKs Android | Arthur Lima</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="demo-shared.css">
 </head>
@@ -11,7 +11,7 @@
   <header class="topbar">
     <div class="topbar-left">
       <a class="brand" href="../index.html">AL<span>.</span></a>
-      <span class="pill">VIRTUALIZAÇÕES INTERATIVAS</span>
+      <span class="pill">APKS ANDROID &amp; SIMULADORES</span>
     </div>
     <div class="topbar-actions">
       <a class="btn" href="../index.html">← Voltar à Sala 3D</a>
@@ -22,39 +22,54 @@
 
   <main class="wrap">
     <section class="intro">
-      <h1>Teste os aplicativos direto no navegador</h1>
+      <h1>Teste no navegador ou instale o APK real no seu Android</h1>
       <p>
-        Simuladores web fiéis à lógica real dos projetos Android, Spring Boot e Arduino de <strong>Arthur Lima</strong> — criados para recrutadores e entrevistadores testarem cada aplicação sem precisar instalar Android Studio, MySQL ou hardware físico.
+        Além dos simuladores web interativos, você pode <strong>baixar e instalar os aplicativos Android reais (<code>.apk</code> assinados)</strong> diretamente no seu smartphone Android (7.0+) para usar câmera, leitor de código de barras, SQLite e Bluetooth na prática.
       </p>
     </section>
+
+    <div class="apk-banner">
+      <div>
+        <strong>📲 Instalação rápida no Android (APKs oficiais assinados · GitHub Releases v1.0)</strong>
+        <p>Baixe o arquivo <code>.apk</code> no seu celular Android, toque para abrir e confirme a instalação (caso o Play Protect avise sobre desenvolvedor independente fora da Play Store, toque em <em>Mais detalhes → Instalar assim mesmo</em>).</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-apk" href="https://github.com/Arthur-jonathan/parkflow-android/releases/download/v1.0.0/ParkFlow-v1.0.apk">⬇ ParkFlow.apk</a>
+        <a class="btn btn-apk" href="https://github.com/Arthur-jonathan/ecoscan-android/releases/download/v1.0.0/EcoScan-v1.0.apk">⬇ EcoScan.apk</a>
+        <a class="btn btn-apk" href="https://github.com/Arthur-jonathan/quiz-bandeiras-android/releases/download/v1.0.0/QuizBandeiras-v1.0.apk">⬇ QuizBandeiras.apk</a>
+      </div>
+    </div>
 
     <section class="grid-cards">
       <article class="card">
         <h3>ParkFlow — Android + API REST + Impressora Térmica</h3>
-        <p class="card-sub">Registre entradas e saídas no celular virtual, acompanhe as chamadas JSON da API Spring Boot (Moto R$ 10/h · Carro R$ 20/h) e veja o ticket térmico Bluetooth impresso ao vivo.</p>
+        <p class="card-sub">Registre entradas e saídas no celular virtual ou baixe o APK real (já inclui modo autônomo local embutido caso não tenha servidor Spring Boot ativo na rede).</p>
         <div class="tag-list"><span class="tag">Android Java</span><span class="tag">Spring Boot</span><span class="tag">Retrofit2</span><span class="tag">Bluetooth</span></div>
         <div class="topbar-actions">
-          <a class="btn btn-accent" href="parkflow.html">Testar agora ▶</a>
+          <a class="btn btn-accent" href="parkflow.html">Simulador ▶</a>
+          <a class="btn btn-apk" href="https://github.com/Arthur-jonathan/parkflow-android/releases/download/v1.0.0/ParkFlow-v1.0.apk">⬇ Baixar APK</a>
           <a class="btn" href="https://github.com/Arthur-jonathan/parkflow-android" target="_blank" rel="noreferrer">Código ↗</a>
         </div>
       </article>
 
       <article class="card">
         <h3>EcoScan — Scanner Nutricional &amp; Detector de Greenwashing</h3>
-        <p class="card-sub">Motor real de pontuação ODS 3 (Saúde) e ODS 12 (Ambiental), consulta real à OpenFoodFacts API, detecção automática de greenwashing e histórico local em SQLite.</p>
+        <p class="card-sub">Motor real de pontuação ODS 3 (Saúde) e ODS 12 (Ambiental), scanner ZXing na câmera, consulta real à OpenFoodFacts API e histórico local em SQLite.</p>
         <div class="tag-list"><span class="tag">Android Java</span><span class="tag">OpenFoodFacts API</span><span class="tag">SQLite</span><span class="tag">ESG</span></div>
         <div class="topbar-actions">
-          <a class="btn btn-accent" href="ecoscan.html">Testar agora ▶</a>
+          <a class="btn btn-accent" href="ecoscan.html">Simulador ▶</a>
+          <a class="btn btn-apk" href="https://github.com/Arthur-jonathan/ecoscan-android/releases/download/v1.0.0/EcoScan-v1.0.apk">⬇ Baixar APK</a>
           <a class="btn" href="https://github.com/Arthur-jonathan/ecoscan-android" target="_blank" rel="noreferrer">Código ↗</a>
         </div>
       </article>
 
       <article class="card">
         <h3>Quiz das Bandeiras — Jogo Mobile Android</h3>
-        <p class="card-sub">Jogue as 10 rodadas originais do aplicativo Android em Java, com bandeiras em alta definição, feedback instantâneo e ranking persistido.</p>
+        <p class="card-sub">Jogue as 10 rodadas originais no navegador ou instale o APK nativo em Java com múltiplas activities, feedback instantâneo e ranking.</p>
         <div class="tag-list"><span class="tag">Android Java</span><span class="tag">Multi-Activities</span><span class="tag">Ranking</span></div>
         <div class="topbar-actions">
-          <a class="btn btn-accent" href="quiz-bandeiras.html">Jogar agora ▶</a>
+          <a class="btn btn-accent" href="quiz-bandeiras.html">Jogar Web ▶</a>
+          <a class="btn btn-apk" href="https://github.com/Arthur-jonathan/quiz-bandeiras-android/releases/download/v1.0.0/QuizBandeiras-v1.0.apk">⬇ Baixar APK</a>
           <a class="btn" href="https://github.com/Arthur-jonathan/quiz-bandeiras-android" target="_blank" rel="noreferrer">Código ↗</a>
         </div>
       </article>
