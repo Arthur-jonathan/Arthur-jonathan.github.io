@@ -3504,9 +3504,18 @@ function openDrawerForStation(stationId) {
       ${renderDetailsList(item.detalhes || [])}
       ${renderTags(item.tags || [])}
       ${
-        item.url
+        item.demoUrl || item.url
           ? `<div class="drawer-actions">
-               <a class="btn-accent" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.labelBotao || 'Abrir arquivo ↗')}</a>
+               ${
+                 item.demoUrl
+                   ? `<a class="btn-accent" href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noreferrer">Testar demo interativa ▶</a>`
+                   : ''
+               }
+               ${
+                 item.url
+                   ? `<a class="${item.demoUrl ? 'btn-outline' : 'btn-accent'}" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.labelBotao || 'Abrir arquivo ↗')}</a>`
+                   : ''
+               }
              </div>`
           : ''
       }

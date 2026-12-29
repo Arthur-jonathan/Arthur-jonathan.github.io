@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoScan — Simulador Android + OpenFoodFacts | Arthur Lima</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo-shared.css">
+  <style>
+    .grade-badge {
+      width: 56px; height: 56px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .g-A { background: #16a34a; } .g-B { background: #65a30d; } .g-C { background: #d97706; } .g-D { background: #ea580c; } .g-E { background: #dc2626; }
+    .preset-btn {
+      width: 100%; text-align: left; padding: 0.6rem 0.75rem; border-radius: 10px;
+      border: 1px solid var(--line); background: #132136; color: var(--text); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .gw-box { padding: 0.7rem; border-radius: 10px; border: 1px solid var(--line); font-size: 0.8rem; line-height: 1.45; }
+    .gw-Alto { background: rgba(153, 27, 27, 0.35); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+    .gw-Baixo { background: rgba(22, 101, 52, 0.3); border-color: rgba(74, 222, 128, 0.5); color: #bbf7d0; }
+    .gw-Nenhum { background: rgba(30, 41, 59, 0.6); color: #cbd5e1; }
+    .bar-track { height: 10px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 350ms ease; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="../index.html">AL<span>.</span></a>
+      <span class="pill">DEMO · ECOSCAN ANDROID</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="index.html">Todas as Demos</a>
+      <a class="btn" href="../index.html">← Sala 3D</a>
+      <a class="btn btn-accent" href="https://github.com/Arthur-jonathan/ecoscan-android" target="_blank" rel="noreferrer">GitHub Android ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>EcoScan — Motor de Diagnóstico ODS 3 / ODS 12 &amp; Detector de Greenwashing</h1>
+      <p>
+        Portado diretamente das regras reais de <code>AvaliadorCategoria.java</code> e <code>OpenFoodFactsAPI.java</code>. Escaneie um produto de demonstração, busque um código de barras real na API pública OpenFoodFacts ou cadastre um item para testar o detector de greenwashing!
+      </p>
+    </section>
+
+    <div class="split-phone">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-statusbar">
+            <span>EcoScan · SQLite</span>
+            <span class="phone-notch"></span>
+            <span>ODS 3 &amp; 12</span>
+          </div>
+          <div class="phone-body" id="eco-body"></div>
+          <nav class="phone-nav">
+            <button type="button" class="active" data-tab="scanner">Scanner</button>
+            <button type="button" data-tab="diagnostico">Diagnóstico</button>
+            <button type="button" data-tab="historico">SQLite</button>
+          </nav>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="card">
+          <h2>Produtos de Teste Rápido (1 clique para escanear)</h2>
+          <p class="card-sub">Clique em qualquer produto abaixo para rodar o motor <code>AvaliadorCategoria</code> e ver a detecção de Greenwashing funcionando:</p>
+          <div id="presets-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Consulta Real na API OpenFoodFacts (EAN / Código de Barras)</h2>
+          <p class="card-sub">Digite um código de barras real (ex.: <code>7894900011517</code> ou <code>7891000100103</code>) para buscar direto em <code>world.openfoodfacts.org</code>.</p>
+          <div style="display:flex;gap:0.5rem;">
+            <input id="ean-input" style="flex:1;padding:0.55rem 0.75rem;border-radius:8px;border:1px solid var(--line);background:#0d1424;color:var(--text);" placeholder="Código EAN (ex: 7894900011517)" value="7894900011517">
+            <button class="btn btn-accent" id="btn-fetch-ean">Buscar EAN</button>
+          </div>
+          <div id="ean-status" style="margin-top:0.5rem;font-family:var(--mono);font-size:0.74rem;color:var(--muted);"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const PRESETS = [
+      {
+        nome: 'Suco de Uva Integral Orgânico',
+        categoria: 'Bebidas (Sucos)',
+        ingredientes: 'Suco de uva integral orgânico 100% natural, sem adição de açúcares',
+        embalagem: 'Garrafa de vidro retornável'
+      },
+      {
+        nome: 'Néctar "Natural Fit" de Laranja',
+        categoria: 'Bebidas (Sucos)',
+        ingredientes: 'Água, néctar de laranja, xarope de açúcar, aromatizante artificial e corante artificial',
+        embalagem: 'Caixinha multicamadas Tetra Pak descartável'
+      },
+      {
+        nome: 'Shampoo "Eco Floresta" Brilho',
+        categoria: 'Cosméticos',
+        ingredientes: 'Água, sulfato, parabeno, aroma artificial e microplástico',
+        embalagem: 'Frasco plástico de polietileno de uso único'
+      },
+      {
+        nome: 'Sabonete Sólido Vegetal Natural',
+        categoria: 'Cosméticos',
+        ingredientes: 'Óleo de coco orgânico natural sólido, argila branca',
+        embalagem: 'Papel kraft biodegradável zero plástico'
+      }
+    ];
+
+    function calcSaude(ingredientes = '') {
+      let score = 100;
+      const ing = ingredientes.toLowerCase();
+      if (ing.includes('xarope')) score -= 25;
+      if (ing.includes('açúcar') || ing.includes('acucar')) score -= 20;
+      if (ing.includes('néctar') || ing.includes('nectar')) score -= 20;
+      if (ing.includes('corante')) score -= 15;
+      if (ing.includes('aromatizante') || ing.includes('aroma artificial')) score -= 15;
+      if (ing.includes('sódio') || ing.includes('sodio')) score -= 15;
+      if (ing.includes('parabeno')) score -= 25;
+      if (ing.includes('triclosan')) score -= 30;
+      if (ing.includes('sulfato')) score -= 10;
+      if (ing.includes('óleo de palma') || ing.includes('oleo de palma') || ing.includes('gordura vegetal')) score -= 15;
+      if (ing.includes('integral')) score += 15;
+      if (ing.includes('orgânico') || ing.includes('organico')) score += 20;
+      if (ing.includes('natural')) score += 10;
+      return Math.max(0, Math.min(100, score));
+    }
+
+    function calcAmbiental(ingredientes = '', embalagem = '') {
+      let score = 100;
+      const ing = ingredientes.toLowerCase();
+      const emb = embalagem.toLowerCase();
+      if (emb.includes('polietileno') || emb.includes('plástico') || emb.includes('plastico')) score -= 25;
+      if (emb.includes('multicamadas') || emb.includes('tetra pak') || emb.includes('caixinha')) score -= 15;
+      if (ing.includes('microplástico') || ing.includes('microplastico')) score -= 35;
+      if (ing.includes('óleo de palma') || ing.includes('oleo de palma')) score -= 25;
+      if (ing.includes('petroquímico') || ing.includes('petroquimico')) score -= 30;
+      if (emb.includes('uso único') || emb.includes('descartável') || emb.includes('descartavel')) score -= 20;
+      if (emb.includes('vidro')) score += 20;
+      if (emb.includes('biodegradável') || emb.includes('biodegradavel')) score += 25;
+      if (emb.includes('papel') || emb.includes('kraft') || emb.includes('papelão')) score += 15;
+      if (emb.includes('refil') || emb.includes('retornável') || emb.includes('retornavel')) score += 20;
+      if (ing.includes('sólido') || ing.includes('solido') || emb.includes('zero plástico')) score += 20;
+      if (ing.includes('orgânico') || ing.includes('organico')) score += 15;
+      return Math.max(0, Math.min(100, score));
+    }
+
+    function notaLetra(p) { return p >= 85 ? 'A' : p >= 70 ? 'B' : p >= 50 ? 'C' : p >= 30 ? 'D' : 'E'; }
+
+    function detectarGreenwashing(nome, ingRaw, embRaw) {
+      const texto = (nome + ' ' + embRaw).toLowerCase();
+      const ing = ingRaw.toLowerCase();
+      const apelo = ['fit', 'natural', 'bio', 'eco', 'floresta', 'verde', 'sustentável'].some(k => texto.includes(k));
+      const critico = ['xarope', 'açúcar', 'néctar', 'corante artificial', 'óleo de palma', 'parabeno', 'microplástico'].some(k => ing.includes(k))
+        || texto.includes('polietileno') || texto.includes('plástico');
+      if (apelo && critico) return ['Alto', 'Atenção! O rótulo usa termos como "Fit", "Natural" ou "Eco", mas a composição revela ultraprocessados ou plásticos poluentes.'];
+      if (apelo && !critico) return ['Baixo', 'O produto faz alegações ecológicas confirmadas pelos ingredientes e pela embalagem.'];
+      if (!apelo && critico) return ['Nenhum', 'Baixo desempenho ambiental/saúde, porém sem falsos apelos ecológicos no rótulo.'];
+      return ['Nenhum', 'Sem sinais de greenwashing. Produto íntegro.'];
+    }
+
+    function analisar(item) {
+      const saude = calcSaude(item.ingredientes);
+      const amb = calcAmbiental(item.ingredientes, item.embalagem);
+      const geral = Math.round((saude + amb) / 2);
+      const nota = notaLetra(geral);
+      const [gwNivel, gwDesc] = detectarGreenwashing(item.nome, item.ingredientes, item.embalagem);
+      return { ...item, saude, amb, geral, nota, gwNivel, gwDesc, data: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) };
+    }
+
+    let history = JSON.parse(localStorage.getItem('ecoscan_sqlite_v1') || 'null') || [analisar(PRESETS[0]), analisar(PRESETS[1])];
+    let current = history[0];
+    let tab = 'diagnostico';
+    const body = document.getElementById('eco-body');
+
+    function saveHist() { localStorage.setItem('ecoscan_sqlite_v1', JSON.stringify(history.slice(0, 20))); }
+    function updateNav() { document.querySelectorAll('.phone-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab)); }
+
+    function runScan(item) {
+      current = analisar(item);
+      history.unshift(current);
+      saveHist();
+      tab = 'diagnostico';
+      updateNav();
+      render();
+    }
+
+    function render() {
+      if (tab === 'scanner') {
+        body.innerHTML = `
+          <strong>Cadastrar &amp; Analisar Produto</strong>
+          <div class="field"><label>Nome do Produto</label><input id="e-nome" value="Biscoito Natural Fit Integral"></div>
+          <div class="field"><label>Categoria</label>
+            <select id="e-cat"><option>Alimentos</option><option>Bebidas (Sucos)</option><option>Cosméticos</option><option>Limpeza</option></select>
+          </div>
+          <div class="field"><label>Ingredientes</label><textarea id="e-ing" rows="3">Farinha integral, xarope de açúcar, óleo de palma, aromatizante</textarea></div>
+          <div class="field"><label>Embalagem</label><input id="e-emb" value="Plástico descartável de uso único"></div>
+          <button class="btn btn-accent" id="btn-eval">Avaliar ODS 3 &amp; 12</button>
+        `;
+        document.getElementById('btn-eval').addEventListener('click', () => runScan({
+          nome: document.getElementById('e-nome').value || 'Produto sem nome',
+          categoria: document.getElementById('e-cat').value,
+          ingredientes: document.getElementById('e-ing').value,
+          embalagem: document.getElementById('e-emb').value
+        }));
+      } else if (tab === 'diagnostico' && current) {
+        body.innerHTML = `
+          <div style="display:flex;gap:0.8rem;align-items:center;">
+            <div class="grade-badge g-${current.nota}">${current.nota}</div>
+            <div>
+              <div style="font-weight:800;font-size:0.95rem;">${current.nome}</div>
+              <div style="font-size:0.74rem;color:var(--muted);">${current.categoria} · Nota Geral ${current.geral}/100</div>
+            </div>
+          </div>
+          <div style="background:#131d31;padding:0.75rem;border-radius:10px;border:1px solid var(--line);">
+            <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span>Saúde (ODS 3)</span><strong>${current.saude}/100</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${current.saude}%;background:#38bdf8;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-top:0.65rem;"><span>Meio Ambiente (ODS 12)</span><strong>${current.amb}/100</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${current.amb}%;background:#4ade80;"></div></div>
+          </div>
+          <div class="gw-box gw-${current.gwNivel}">
+            <strong>Greenwashing: ${current.gwNivel}</strong><br>${current.gwDesc}
+          </div>
+          <div style="font-size:0.76rem;color:var(--muted);line-height:1.45;">
+            <strong style="color:var(--text);">Ingredientes:</strong> ${current.ingredientes}<br>
+            <strong style="color:var(--text);">Embalagem:</strong> ${current.embalagem}
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <strong>Histórico SQLite (${history.length})</strong>
+          ${history.map((h, i) => `
+            <button class="preset-btn" data-h="${i}">
+              <div><div style="font-weight:700;font-size:0.82rem;">${h.nome}</div><div style="font-size:0.7rem;color:var(--muted);">${h.categoria} · GW: ${h.gwNivel}</div></div>
+              <span class="grade-badge g-${h.nota}" style="width:34px;height:34px;font-size:0.95rem;border-radius:8px;">${h.nota}</span>
+            </button>
+          `).join('')}
+        `;
+        body.querySelectorAll('[data-h]').forEach(btn => btn.addEventListener('click', () => {
+          current = history[Number(btn.dataset.h)]; tab = 'diagnostico'; updateNav(); render();
+        }));
+      }
+    }
+
+    document.getElementById('presets-list').innerHTML = PRESETS.map((p, idx) => `
+      <button class="preset-btn" data-p="${idx}">
+        <div><div style="font-weight:700;font-size:0.88rem;">${p.nome}</div><div style="font-size:0.75rem;color:var(--muted);">${p.categoria} · ${p.embalagem}</div></div>
+        <span style="color:var(--accent);font-family:var(--mono);font-size:0.75rem;">Escanear ▶</span>
+      </button>
+    `).join('');
+    document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => runScan(PRESETS[Number(b.dataset.p)])));
+
+    document.getElementById('btn-fetch-ean').addEventListener('click', async () => {
+      const code = document.getElementById('ean-input').value.trim();
+      const st = document.getElementById('ean-status');
+      if (!code) return;
+      st.textContent = `Consultando OpenFoodFacts API para EAN ${code}...`;
+      try {
+        const res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(code)}.json`);
+        const json = await res.json();
+        if (json.status === 1 && json.product) {
+          const pr = json.product;
+          st.textContent = `Produto encontrado: ${pr.product_name || code}`;
+          runScan({
+            nome: pr.product_name || `Produto ${code}`,
+            categoria: 'Alimentos',
+            ingredientes: pr.ingredients_text_pt || pr.ingredients_text || 'Ingredientes não informados no rótulo público',
+            embalagem: pr.packaging || 'Embalagem padrão'
+          });
+        } else {
+          st.textContent = 'Código não encontrado na base OpenFoodFacts. Tente 7894900011517 ou um produto de teste acima.';
+        }
+      } catch {
+        st.textContent = 'Sem acesso externo à API OpenFoodFacts no momento. Use os produtos de teste acima.';
+      }
+    });
+
+    document.querySelectorAll('.phone-nav button').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; updateNav(); render(); }));
+    updateNav();
+    render();
+  </script>
+</body>
+</html>

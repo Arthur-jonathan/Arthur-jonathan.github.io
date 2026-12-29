@@ -54,6 +54,7 @@
         "MySQL"
       ],
       "url": "https://github.com/Arthur-jonathan/parkflow-api",
+      "demoUrl": "demos/parkflow.html",
       "labelBotao": "Ver repositório ↗"
     },
     {
@@ -82,6 +83,7 @@
         "Google Drive API"
       ],
       "url": "https://github.com/Arthur-jonathan/studio-gallery-web",
+      "demoUrl": "demos/studio-gallery.html",
       "labelBotao": "Ver repositório ↗"
     },
     {
@@ -110,6 +112,7 @@
         "IoT / ESG"
       ],
       "url": "https://github.com/Arthur-jonathan/smart-garden-iot",
+      "demoUrl": "demos/smart-garden.html",
       "labelBotao": "Ver repositório ↗"
     },
     {
@@ -163,6 +166,7 @@
         "Bluetooth"
       ],
       "url": "https://github.com/Arthur-jonathan/parkflow-android",
+      "demoUrl": "demos/parkflow.html",
       "labelBotao": "Ver repositório ↗"
     },
     {
@@ -187,6 +191,7 @@
         "OpenFoodFacts API"
       ],
       "url": "https://github.com/Arthur-jonathan/ecoscan-android",
+      "demoUrl": "demos/ecoscan.html",
       "labelBotao": "Ver repositório ↗"
     },
     {
@@ -210,6 +215,7 @@
         "UI Mobile"
       ],
       "url": "https://github.com/Arthur-jonathan/quiz-bandeiras-android",
+      "demoUrl": "demos/quiz-bandeiras.html",
       "labelBotao": "Ver repositório ↗"
     }
   ],

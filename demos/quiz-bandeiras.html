@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz das Bandeiras — Jogo Android Interativo | Arthur Lima</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo-shared.css">
+  <style>
+    .flag-box {
+      width: 100%; height: 175px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line); background: #131c31; display: flex; align-items: center; justify-content: center;
+    }
+    .flag-box img { width: 100%; height: 100%; object-fit: cover; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.72rem 0.9rem; border-radius: 10px;
+      border: 1px solid var(--line); background: #141f35; color: var(--text);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: 140ms ease;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.correct { background: #166534; border-color: #4ade80; color: #fff; }
+    .opt-btn.wrong { background: #7f1d1d; border-color: #f87171; color: #fff; }
+    .rank-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.58rem 0.78rem; border-radius: 9px; background: #131d31; border: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="../index.html">AL<span>.</span></a>
+      <span class="pill">DEMO · QUIZ DAS BANDEIRAS ANDROID</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="index.html">Todas as Demos</a>
+      <a class="btn" href="../index.html">← Sala 3D</a>
+      <a class="btn btn-accent" href="https://github.com/Arthur-jonathan/quiz-bandeiras-android" target="_blank" rel="noreferrer">GitHub Android ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Quiz das Bandeiras — Jogo Android Jogável</h1>
+      <p>
+        Reconstrução fiel das 3 activities do app original em Java (<code>MainActivity</code> → <code>Tela_de_Perguntas</code> → <code>tela_de_ranking</code>), com exatamente as <strong>10 bandeiras e alternativas originais</strong> do código.
+      </p>
+    </section>
+
+    <div class="split-phone">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-statusbar">
+            <span>QuizBandeiras.apk</span>
+            <span class="phone-notch"></span>
+            <span id="hud-score">0 pts</span>
+          </div>
+          <div class="phone-body" id="quiz-body"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ranking Global Local (tela_de_ranking.java)</h2>
+        <p class="card-sub">Conclua as 10 perguntas no celular ao lado para registrar sua pontuação no ranking:</p>
+        <div id="ranking-list" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      { code: 'us', opts: ['Reino Unido', 'Estados Unidos', 'Grã-Bretanha', 'América'], ans: 'Estados Unidos' },
+      { code: 'au', opts: ['Austrália', 'Nova Zelândia', 'Reino Unido', 'Estados Unidos'], ans: 'Austrália' },
+      { code: 'bd', opts: ['União Africana', 'Bangladesh', 'Turcomenistão', 'Adiguésia'], ans: 'Bangladesh' },
+      { code: 'bt', opts: ['Sri Lanka', 'Ilhas Chagos', 'Butão', 'Índia'], ans: 'Butão' },
+      { code: 'cu', opts: ['República Dominicana', 'Paraguai', 'Costa Rica', 'Cuba'], ans: 'Cuba' },
+      { code: 'nl', opts: ['Islândia', 'Holanda', 'Noruega', 'França'], ans: 'Holanda' },
+      { code: 'pr', opts: ['Paraguai', 'Uruguai', 'Porto Rico', 'Costa Rica'], ans: 'Porto Rico' },
+      { code: 'br', opts: ['Brasil', 'México', 'Bolívia', 'Brasília'], ans: 'Brasil' },
+      { code: 'gb', opts: ['Estados Unidos', 'Reino Unido', 'Ilhas Malvinas', 'Islândia'], ans: 'Reino Unido' },
+      { code: 'nz', opts: ['Ilhas Pitcairn', 'Ilhas Cook', 'Nova Zelândia', 'Austrália'], ans: 'Nova Zelândia' }
+    ];
+
+    let ranking = JSON.parse(localStorage.getItem('quiz_bandeiras_rank_v1') || 'null') || [
+      { nome: 'Arthur Lima', pontos: 10, total: 10 },
+      { nome: 'Visitante FATEC', pontos: 8, total: 10 }
+    ];
+    let screen = 'home';
+    let playerName = '';
+    let idx = 0;
+    let score = 0;
+    let locked = false;
+
+    const body = document.getElementById('quiz-body');
+    const hudScore = document.getElementById('hud-score');
+    const rankingList = document.getElementById('ranking-list');
+
+    function renderRanking() {
+      ranking.sort((a, b) => b.pontos - a.pontos);
+      rankingList.innerHTML = ranking.slice(0, 8).map((r, i) => `
+        <div class="rank-row">
+          <span><strong>#${i + 1}</strong> ${r.nome}</span>
+          <strong style="color:var(--accent);font-family:var(--mono);">${r.pontos} / ${r.total}</strong>
+        </div>
+      `).join('');
+    }
+
+    function render() {
+      hudScore.textContent = `${score} / ${QUESTIONS.length} pts`;
+      if (screen === 'home') {
+        body.innerHTML = `
+          <div style="margin:auto 0;display:flex;flex-direction:column;gap:0.9rem;">
+            <div style="text-align:center;">
+              <div style="font-family:var(--mono);font-size:0.72rem;color:var(--accent);">FATEC GUARULHOS · ANDROID JAVA</div>
+              <h2 style="margin:0.35rem 0;font-size:1.45rem;">Quiz das Bandeiras</h2>
+              <p style="margin:0;color:var(--muted);font-size:0.84rem;">Teste seus conhecimentos em 10 bandeiras do mundo e entre para o ranking!</p>
+            </div>
+            <div class="field">
+              <label>Seu nome (CHAVE_NOME)</label>
+              <input id="player-input" placeholder="Digite seu nome" value="${playerName || 'Recrutador'}">
+            </div>
+            <button class="btn btn-accent" id="btn-start" style="padding:0.75rem;">Começar Quiz ▶</button>
+          </div>
+        `;
+        document.getElementById('btn-start').addEventListener('click', () => {
+          playerName = document.getElementById('player-input').value.trim() || 'Jogador';
+          idx = 0; score = 0; locked = false; screen = 'play'; render();
+        });
+      } else if (screen === 'play') {
+        const q = QUESTIONS[idx];
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.74rem;color:var(--muted);">
+            <span>JOGADOR: ${playerName}</span>
+            <span style="color:var(--accent);">Pergunta ${idx + 1}/${QUESTIONS.length}</span>
+          </div>
+          <div class="flag-box">
+            <img src="https://flagcdn.com/w640/${q.code}.png" alt="Bandeira da pergunta ${idx + 1}">
+          </div>
+          <div style="font-size:0.86rem;font-weight:700;">De qual país é esta bandeira?</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;" id="opts-box">
+            ${q.opts.map(o => `<button type="button" class="opt-btn" data-opt="${o}">${o}</button>`).join('')}
+          </div>
+        `;
+        body.querySelectorAll('.opt-btn').forEach(btn => btn.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          const picked = btn.dataset.opt;
+          if (picked === q.ans) {
+            score++;
+            btn.classList.add('correct');
+          } else {
+            btn.classList.add('wrong');
+            body.querySelectorAll('.opt-btn').forEach(b => { if (b.dataset.opt === q.ans) b.classList.add('correct'); });
+          }
+          setTimeout(() => {
+            idx++;
+            locked = false;
+            if (idx < QUESTIONS.length) {
+              render();
+            } else {
+              ranking.push({ nome: playerName, pontos: score, total: QUESTIONS.length });
+              localStorage.setItem('quiz_bandeiras_rank_v1', JSON.stringify(ranking.slice(0, 15)));
+              renderRanking();
+              screen = 'result';
+              render();
+            }
+          }, 700);
+        }));
+      } else {
+        const pct = Math.round((score / QUESTIONS.length) * 100);
+        body.innerHTML = `
+          <div style="margin:auto 0;text-align:center;display:flex;flex-direction:column;gap:0.85rem;">
+            <div style="font-family:var(--mono);color:var(--accent);font-size:0.76rem;">TELA DE RANKING</div>
+            <h2 style="margin:0;font-size:1.55rem;">Parabéns, ${playerName}!</h2>
+            <div style="font-size:2.6rem;font-weight:800;color:var(--accent);">${score} / ${QUESTIONS.length}</div>
+            <div style="color:var(--muted);font-size:0.88rem;">Aproveitamento de ${pct}% registrado no ranking.</div>
+            <button class="btn btn-accent" id="btn-again" style="padding:0.75rem;">Jogar Novamente ↻</button>
+          </div>
+        `;
+        document.getElementById('btn-again').addEventListener('click', () => { screen = 'home'; render(); });
+      }
+    }
+
+    renderRanking();
+    render();
+  </script>
+</body>
+</html>

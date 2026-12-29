@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParkFlow — Simulador Android + API Spring Boot | Arthur Lima</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo-shared.css">
+  <style>
+    .vagas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+    .vaga-tile {
+      padding: 0.55rem 0.3rem; border-radius: 10px; text-align: center; cursor: pointer;
+      border: 1px solid var(--line); background: #14243b; font-family: var(--mono); font-size: 0.72rem;
+    }
+    .vaga-tile.livre { border-color: rgba(74, 222, 128, 0.5); background: rgba(22, 101, 52, 0.25); color: #bbf7d0; }
+    .vaga-tile.ocupada { border-color: rgba(248, 113, 113, 0.5); background: rgba(127, 29, 29, 0.35); color: #fecaca; }
+    .vaga-tile.selected { outline: 2px solid var(--accent); }
+    .ticket-card {
+      background: #141e33; border: 1px solid var(--line); border-radius: 10px; padding: 0.72rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
+    }
+    .receipt {
+      background: #faf7ef; color: #111827; font-family: var(--mono); font-size: 0.76rem;
+      padding: 1rem; border-radius: 6px; line-height: 1.55; max-width: 310px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); border-top: 4px dashed #cbd5e1; border-bottom: 4px dashed #cbd5e1;
+      transition: transform 280ms ease;
+    }
+    .receipt.printing { transform: translateY(-6px); }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 0.9rem; }
+    .stat-box { background: #111a2d; border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem; text-align: center; }
+    .stat-box small { display: block; color: var(--muted); font-family: var(--mono); font-size: 0.65rem; }
+    .stat-box strong { font-size: 1.15rem; color: var(--accent); }
+    .side-stack { display: flex; flex-direction: column; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="../index.html">AL<span>.</span></a>
+      <span class="pill">DEMO · PARKFLOW ANDROID + API</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="index.html">Todas as Demos</a>
+      <a class="btn" href="../index.html">← Sala 3D</a>
+      <a class="btn" href="https://github.com/Arthur-jonathan/parkflow-api" target="_blank" rel="noreferrer">GitHub API ↗</a>
+      <a class="btn btn-accent" href="https://github.com/Arthur-jonathan/parkflow-android" target="_blank" rel="noreferrer">GitHub Android ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>ParkFlow — Simulador Android + API REST Spring Boot</h1>
+      <p>
+        Virtualização fiel ao <code>TicketService.java</code> e ao app <code>parkflow-android</code> (Retrofit2 + Impressora Térmica Bluetooth). Regra real aplicada: <strong>Moto = R$ 10,00/h</strong> · <strong>Carro/Outros = R$ 20,00/h</strong> (mínimo 1h).
+      </p>
+    </section>
+
+    <div class="split-phone">
+      <!-- Celular Android Virtual -->
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-statusbar">
+            <span id="clock-txt">09:42</span>
+            <span class="phone-notch"></span>
+            <span>BT 58mm · 4G</span>
+          </div>
+          <div class="phone-body" id="phone-body"></div>
+          <nav class="phone-nav">
+            <button type="button" class="active" data-tab="patio">Pátio</button>
+            <button type="button" data-tab="entrada">+ Entrada</button>
+            <button type="button" data-tab="historico">Histórico</button>
+            <button type="button" data-tab="config">Impressora</button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Painel da API REST + Impressora Térmica -->
+      <div class="side-stack">
+        <div class="card">
+          <h2>Impressora Térmica Bluetooth (58mm · ImpressoraHelper.java)</h2>
+          <p class="card-sub">Toda entrada ou saída registrada no celular acima dispara a impressão automática do comprovante térmico.</p>
+          <div id="receipt-box" class="receipt">
+            <div style="text-align:center;font-weight:800;">*** PARKFLOW ESTACIONAMENTO ***</div>
+            <div style="text-align:center;">FATEC Guarulhos · Sistema Integrado</div>
+            <div>--------------------------------</div>
+            <div>Aguardando movimentação no app...</div>
+            <div>Registre uma entrada ou finalize um ticket.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Console da API REST (parkflow-api · Spring Boot :8080)</h2>
+          <p class="card-sub">Requisições Retrofit2 → Spring Boot + JPA/MySQL capturadas em tempo real.</p>
+          <div class="console" id="api-console"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'parkflow_demo_v1';
+    const defaultState = {
+      serverIp: '10.95.77.127',
+      printerName: 'MTP-II Bluetooth 58mm',
+      nextTicketId: 103,
+      vagas: [
+        { id: 1, codigo: 'A-01', ocupada: true, veiculo: { placa: 'FGC-2A19', modelo: 'Carro - Onix', cor: 'Prata' } },
+        { id: 2, codigo: 'A-02', ocupada: true, veiculo: { placa: 'GRU-8E44', modelo: 'Moto', cor: 'Preta' } },
+        { id: 3, codigo: 'A-03', ocupada: false, veiculo: null },
+        { id: 4, codigo: 'A-04', ocupada: false, veiculo: null },
+        { id: 5, codigo: 'B-01', ocupada: false, veiculo: null },
+        { id: 6, codigo: 'B-02', ocupada: false, veiculo: null },
+        { id: 7, codigo: 'B-03', ocupada: false, veiculo: null },
+        { id: 8, codigo: 'B-04', ocupada: false, veiculo: null }
+      ],
+      tickets: [
+        { id: 101, idVaga: 1, codigoVaga: 'A-01', placa: 'FGC-2A19', modelo: 'Carro - Onix', cor: 'Prata', horaEntrada: Date.now() - 2 * 3600000 - 15 * 60000, horaSaida: null, valorPago: null },
+        { id: 102, idVaga: 2, codigoVaga: 'A-02', placa: 'GRU-8E44', modelo: 'Moto', cor: 'Preta', horaEntrada: Date.now() - 65 * 60000, horaSaida: null, valorPago: null }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultState);
+    let currentTab = 'patio';
+    let selectedVagaId = null;
+
+    const phoneBody = document.getElementById('phone-body');
+    const apiConsole = document.getElementById('api-console');
+    const receiptBox = document.getElementById('receipt-box');
+
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function fmtTime(ms) { return new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+    function fmtDateTime(ms) { return new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+
+    function logApi(method, path, payload, status = 200) {
+      const cls = method === 'POST' ? 'm-post' : method === 'PUT' ? 'm-put' : 'm-get';
+      const el = document.createElement('div');
+      el.className = 'console-line';
+      el.innerHTML = `<span class="method ${cls}">${method}</span><strong>http://${state.serverIp}:8080${path}</strong> <span style="color:#4ade80">[${status}]</span><div style="color:#94a3b8;margin-top:3px;word-break:break-word;">${JSON.stringify(payload)}</div>`;
+      apiConsole.prepend(el);
+    }
+
+    function printReceipt(title, lines) {
+      receiptBox.classList.add('printing');
+      receiptBox.innerHTML = `
+        <div style="text-align:center;font-weight:800;">*** PARKFLOW ESTACIONAMENTO ***</div>
+        <div style="text-align:center;">${title}</div>
+        <div>--------------------------------</div>
+        ${lines.map(l => `<div>${l}</div>`).join('')}
+        <div>--------------------------------</div>
+        <div style="text-align:center;letter-spacing:2px;font-weight:700;">|||| || |||| ||| ||||| ||</div>
+        <div style="text-align:center;font-size:0.68rem;">Impressora: ${state.printerName}</div>
+      `;
+      setTimeout(() => receiptBox.classList.remove('printing'), 260);
+    }
+
+    function registrarEntrada(placa, modelo, cor, idVaga) {
+      const vaga = state.vagas.find(v => v.id === Number(idVaga));
+      if (!vaga || vaga.ocupada) { alert('Selecione uma vaga livre!'); return; }
+      const p = placa.trim().toUpperCase();
+      if (!p) { alert('Informe a placa do veículo.'); return; }
+      const veiculo = { placa: p, modelo: modelo.trim() || 'Carro', cor: cor.trim() || 'Prata' };
+      vaga.ocupada = true;
+      vaga.veiculo = veiculo;
+      const ticket = {
+        id: state.nextTicketId++,
+        idVaga: vaga.id,
+        codigoVaga: vaga.codigo,
+        ...veiculo,
+        horaEntrada: Date.now(),
+        horaSaida: null,
+        valorPago: null
+      };
+      state.tickets.unshift(ticket);
+      save();
+      logApi('POST', '/tickets/entrada', { idTicket: ticket.id, idVaga: vaga.id, ...veiculo }, 201);
+      printReceipt('COMPROVANTE DE ENTRADA', [
+        `TICKET: #${ticket.id}`,
+        `PLACA:  ${ticket.placa}`,
+        `MODELO: ${ticket.modelo} (${ticket.cor})`,
+        `VAGA:   ${ticket.codigoVaga}`,
+        `ENTRADA:${fmtDateTime(ticket.horaEntrada)}`,
+        `TARIFA: ${ticket.modelo.toLowerCase() === 'moto' ? 'R$ 10,00/h' : 'R$ 20,00/h'}`
+      ]);
+      currentTab = 'patio';
+      updateNav();
+      render();
+    }
+
+    function registrarSaida(ticketId) {
+      const ticket = state.tickets.find(t => t.id === ticketId && !t.horaSaida);
+      if (!ticket) return;
+      ticket.horaSaida = Date.now();
+      let horas = Math.floor((ticket.horaSaida - ticket.horaEntrada) / 3600000);
+      if (horas <= 0) horas = 1;
+      const tarifa = ticket.modelo.toLowerCase() === 'moto' ? 10.0 : 20.0;
+      ticket.valorPago = horas * tarifa;
+      const vaga = state.vagas.find(v => v.id === ticket.idVaga);
+      if (vaga) { vaga.ocupada = false; vaga.veiculo = null; }
+      save();
+      logApi('PUT', `/tickets/${ticket.id}/saida`, { id: ticket.id, horasCobradas: horas, valorPago: ticket.valorPago, vagaLiberada: ticket.codigoVaga }, 200);
+      printReceipt('RECIBO DE SAÍDA · PAGO', [
+        `TICKET:  #${ticket.id}`,
+        `PLACA:   ${ticket.placa} (${ticket.modelo})`,
+        `VAGA:    ${ticket.codigoVaga} [LIBERADA]`,
+        `ENTRADA: ${fmtTime(ticket.horaEntrada)} | SAÍDA: ${fmtTime(ticket.horaSaida)}`,
+        `TEMPO:   ${horas}h cobrada(s)`,
+        `TOTAL:   R$ ${ticket.valorPago.toFixed(2).replace('.', ',')}`
+      ]);
+      render();
+    }
+
+    function updateNav() {
+      document.querySelectorAll('.phone-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
+    }
+
+    function render() {
+      const livres = state.vagas.filter(v => !v.ocupada).length;
+      const ativos = state.tickets.filter(t => !t.horaSaida);
+      const receita = state.tickets.reduce((s, t) => s + (t.valorPago || 0), 0);
+
+      if (currentTab === 'patio') {
+        phoneBody.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:1rem;">ParkFlow Pátio</strong>
+            <span style="font-family:var(--mono);font-size:0.7rem;color:var(--accent);">${livres}/${state.vagas.length} livres</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box"><small>LIVRES</small><strong>${livres}</strong></div>
+            <div class="stat-box"><small>NO PÁTIO</small><strong style="color:#38bdf8">${ativos.length}</strong></div>
+            <div class="stat-box"><small>CAIXA</small><strong style="color:#4ade80">R$${receita.toFixed(0)}</strong></div>
+          </div>
+          <div style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);">MAPA DE VAGAS (CLIQUE NA LIVRE PARA ENTRADA)</div>
+          <div class="vagas-grid">
+            ${state.vagas.map(v => `
+              <div class="vaga-tile ${v.ocupada ? 'ocupada' : 'livre'}" data-vaga="${v.id}">
+                <div><strong>${v.codigo}</strong></div>
+                <div style="font-size:0.62rem;">${v.ocupada ? v.veiculo.placa : 'LIVRE'}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">VEÍCULOS ESTACIONADOS (CLIQUE PARA SAÍDA)</div>
+          ${ativos.length ? ativos.map(t => `
+            <div class="ticket-card">
+              <div>
+                <div style="font-weight:700;font-size:0.86rem;">${t.placa} · <span style="color:var(--accent)">${t.codigoVaga}</span></div>
+                <div style="font-size:0.74rem;color:var(--muted);">${t.modelo} (${t.cor}) · Entrou ${fmtTime(t.horaEntrada)}</div>
+              </div>
+              <button class="btn btn-accent" style="padding:0.35rem 0.65rem;font-size:0.74rem;" data-saida="${t.id}">Dar Saída</button>
+            </div>
+          `).join('') : '<div style="color:var(--muted);font-size:0.82rem;">Nenhum veículo no pátio. Clique em "+ Entrada".</div>'}
+        `;
+        phoneBody.querySelectorAll('[data-vaga]').forEach(el => el.addEventListener('click', () => {
+          const v = state.vagas.find(x => x.id === Number(el.dataset.vaga));
+          if (!v.ocupada) { selectedVagaId = v.id; currentTab = 'entrada'; updateNav(); render(); }
+        }));
+        phoneBody.querySelectorAll('[data-saida]').forEach(el => el.addEventListener('click', () => registrarSaida(Number(el.dataset.saida))));
+      } else if (currentTab === 'entrada') {
+        const vagasLivres = state.vagas.filter(v => !v.ocupada);
+        const defVaga = selectedVagaId || (vagasLivres[0] ? vagasLivres[0].id : '');
+        phoneBody.innerHTML = `
+          <strong style="font-size:1rem;">Registrar Entrada de Veículo</strong>
+          <div class="field"><label>Placa</label><input id="in-placa" placeholder="Ex: ABC-1D23" maxlength="8" value="FGD-9K21"></div>
+          <div class="field">
+            <label>Tipo / Modelo (Moto R$ 10/h · Carro R$ 20/h)</label>
+            <select id="in-modelo">
+              <option value="Carro">Carro (R$ 20,00/h)</option>
+              <option value="Moto">Moto (R$ 10,00/h)</option>
+              <option value="SUV">SUV / Utilitário (R$ 20,00/h)</option>
+            </select>
+          </div>
+          <div class="field"><label>Cor</label><input id="in-cor" value="Azul"></div>
+          <div class="field">
+            <label>Vaga Livre</label>
+            <select id="in-vaga">
+              ${vagasLivres.length ? vagasLivres.map(v => `<option value="${v.id}" ${v.id === defVaga ? 'selected' : ''}>Vaga ${v.codigo}</option>`).join('') : '<option value="">Pátio lotado</option>'}
+            </select>
+          </div>
+          <button class="btn btn-accent" id="btn-confirm-entrada" ${vagasLivres.length ? '' : 'disabled'}>Registrar Entrada &amp; Imprimir Ticket</button>
+        `;
+        const b = document.getElementById('btn-confirm-entrada');
+        if (b) b.addEventListener('click', () => registrarEntrada(
+          document.getElementById('in-placa').value,
+          document.getElementById('in-modelo').value,
+          document.getElementById('in-cor').value,
+          document.getElementById('in-vaga').value
+        ));
+      } else if (currentTab === 'historico') {
+        phoneBody.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:1rem;">Histórico de Tickets</strong>
+            <button class="btn" style="padding:0.25rem 0.55rem;font-size:0.7rem;" id="btn-reset">Resetar</button>
+          </div>
+          ${state.tickets.map(t => `
+            <div class="ticket-card">
+              <div>
+                <div style="font-weight:700;font-size:0.84rem;">#${t.id} · ${t.placa} (${t.codigoVaga})</div>
+                <div style="font-size:0.72rem;color:var(--muted);">${t.modelo} · ${fmtTime(t.horaEntrada)}${t.horaSaida ? ' → ' + fmtTime(t.horaSaida) : ' (Em aberto)'}</div>
+              </div>
+              <strong style="color:${t.valorPago ? '#4ade80' : '#fbbf24'};font-size:0.82rem;">${t.valorPago ? 'R$ ' + t.valorPago.toFixed(2) : 'ATIVO'}</strong>
+            </div>
+          `).join('')}
+        `;
+        document.getElementById('btn-reset').addEventListener('click', () => {
+          state = structuredClone(defaultState); save(); render();
+        });
+      } else {
+        phoneBody.innerHTML = `
+          <strong style="font-size:1rem;">Configuração Servidor &amp; Impressora</strong>
+          <div class="field"><label>IP do Servidor Spring Boot (SharedPreferences)</label><input id="cfg-ip" value="${state.serverIp}"></div>
+          <div class="field"><label>Impressora Térmica Bluetooth</label><input id="cfg-pr" value="${state.printerName}"></div>
+          <button class="btn btn-accent" id="btn-save-cfg">Salvar &amp; Testar Impressão</button>
+        `;
+        document.getElementById('btn-save-cfg').addEventListener('click', () => {
+          state.serverIp = document.getElementById('cfg-ip').value.trim() || '10.95.77.127';
+          state.printerName = document.getElementById('cfg-pr').value.trim() || 'MTP-II Bluetooth 58mm';
+          save();
+          logApi('GET', '/vagas', { totalVagas: state.vagas.length, status: 'CONNECTED' }, 200);
+          printReceipt('TESTE DE IMPRESSORA BT', ['Status: Pareada com sucesso', `API: http://${state.serverIp}:8080`]);
+        });
+      }
+    }
+
+    document.querySelectorAll('.phone-nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        updateNav();
+        render();
+      });
+    });
+
+    document.getElementById('clock-txt').textContent = fmtTime(Date.now());
+    logApi('GET', '/vagas', { livres: state.vagas.filter(v => !v.ocupada).length, total: state.vagas.length }, 200);
+    render();
+  </script>
+</body>
+</html>

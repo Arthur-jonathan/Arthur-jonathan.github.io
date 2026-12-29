@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Garden IoT — Simulador Arduino + Java + MySQL | Arthur Lima</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo-shared.css">
+  <style>
+    .iot-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.2rem; }
+    @media (max-width: 900px) { .iot-grid { grid-template-columns: 1fr; } }
+    .gauge-wrap { display: flex; align-items: center; gap: 1.2rem; margin: 0.8rem 0; flex-wrap: wrap; }
+    .gauge-circle {
+      width: 126px; height: 126px; border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--pct, 60) * 1%), #1e293b 0);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .gauge-inner {
+      width: 96px; height: 96px; border-radius: 50%; background: var(--panel);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .gauge-inner strong { font-size: 1.5rem; }
+    .gauge-inner small { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); }
+    th { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); text-transform: uppercase; }
+    .status-SECO { color: #f87171; font-weight: 700; }
+    .status-IDEAL { color: #4ade80; font-weight: 700; }
+    .status-ENCHARCADO { color: #38bdf8; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="../index.html">AL<span>.</span></a>
+      <span class="pill">DEMO · SMART GARDEN IoT</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="index.html">Todas as Demos</a>
+      <a class="btn" href="../index.html">← Sala 3D</a>
+      <a class="btn btn-accent" href="https://github.com/Arthur-jonathan/smart-garden-iot" target="_blank" rel="noreferrer">GitHub IoT ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Smart Garden IoT — Simulador Arduino FC-28 + Java MVC/DAO + MySQL</h1>
+      <p>
+        Reproduz o sketch <code>sistema-plantacao.ino</code> (<code>analogRead(A0)</code> a 9600 bps) e a interface <code>TelaPrincipalView.java</code> com a fórmula exata do sensor FC-28: <code>((1023 - valor) / 700) * 100</code>.
+      </p>
+    </section>
+
+    <div class="iot-grid">
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="card">
+          <h2>Sensor de Umidade FC-28 (Arduino COM8)</h2>
+          <div class="field">
+            <label>Nome da Planta</label>
+            <input id="plant-name" value="Samambaia">
+          </div>
+          <div class="gauge-wrap">
+            <div class="gauge-circle" id="gauge" style="--pct:65;">
+              <div class="gauge-inner">
+                <strong id="pct-txt">65%</strong>
+                <small>ÁGUA</small>
+              </div>
+            </div>
+            <div style="flex:1;min-width:180px;">
+              <div style="font-size:0.8rem;color:var(--muted);">Leitura Bruta (0 a 1023): <strong id="raw-txt" style="color:var(--text);font-family:var(--mono);">568</strong></div>
+              <div style="font-size:0.9rem;margin-top:0.35rem;">Estado da Terra: <span id="status-txt" class="status-IDEAL">SOLO IDEAL</span></div>
+              <div style="margin-top:0.8rem;">
+                <input type="range" id="sensor-slider" min="200" max="1023" value="568" style="width:100%;">
+                <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.68rem;color:var(--muted);">
+                  <span>200 (Encharcado)</span><span>1023 (Seco)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="topbar-actions" style="margin-top:0.7rem;">
+            <button class="btn btn-accent" id="btn-water">💧 Regar Planta</button>
+            <button class="btn" id="btn-dry">☀️ Simular Calor</button>
+            <button class="btn" id="btn-save">💾 Salvar no MySQL</button>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:0.45rem;margin-top:0.8rem;font-size:0.8rem;color:var(--muted);cursor:pointer;">
+            <input type="checkbox" id="chk-auto"> Auto-Salvar no MySQL a cada 5s (modo demonstração)
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Serial Monitor · Arduino UNO (9600 bps)</h2>
+          <div class="console" id="serial-console" style="max-height:190px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Histórico no Banco de Dados (MySQL · horta_inteligente)</h2>
+        <p class="card-sub">Registros gravados via <code>LeituraDAO.salvar(LeituraPlanta)</code>.</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Planta</th><th>Sensor (A0)</th><th>Umidade</th><th>Status</th><th>Data / Hora</th></tr>
+            </thead>
+            <tbody id="mysql-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let rawVal = 568;
+    let nextId = 4;
+    const rows = [
+      { id: 3, planta: 'Samambaia', raw: 560, pct: 66, status: 'SOLO IDEAL', ts: 'Hoje 09:30:12' },
+      { id: 2, planta: 'Samambaia', raw: 870, pct: 22, status: 'SOLO SECO — REGAR', ts: 'Hoje 09:15:04' },
+      { id: 1, planta: 'Manjericão', raw: 310, pct: 100, status: 'SOLO ENCHARCADO', ts: 'Hoje 08:50:40' }
+    ];
+
+    const slider = document.getElementById('sensor-slider');
+    const gauge = document.getElementById('gauge');
+    const pctTxt = document.getElementById('pct-txt');
+    const rawTxt = document.getElementById('raw-txt');
+    const statusTxt = document.getElementById('status-txt');
+    const serialEl = document.getElementById('serial-console');
+    const tbody = document.getElementById('mysql-tbody');
+
+    function evalSensor(val) {
+      const pct = Math.round(Math.max(0, Math.min(100, ((1023 - val) / 700) * 100)));
+      let status = 'SOLO IDEAL', cls = 'status-IDEAL';
+      if (val >= 780) { status = 'SOLO SECO — REGAR'; cls = 'status-SECO'; }
+      else if (val <= 360) { status = 'SOLO ENCHARCADO'; cls = 'status-ENCHARCADO'; }
+      return { pct, status, cls };
+    }
+
+    function updateUI() {
+      const { pct, status, cls } = evalSensor(rawVal);
+      slider.value = rawVal;
+      gauge.style.setProperty('--pct', pct);
+      pctTxt.textContent = `${pct}%`;
+      rawTxt.textContent = String(rawVal);
+      statusTxt.textContent = status;
+      statusTxt.className = cls;
+    }
+
+    function renderTable() {
+      tbody.innerHTML = rows.slice(0, 12).map(r => {
+        const cls = r.status.includes('SECO') ? 'status-SECO' : r.status.includes('IDEAL') ? 'status-IDEAL' : 'status-ENCHARCADO';
+        return `<tr><td>#${r.id}</td><td>${r.planta}</td><td style="font-family:var(--mono)">${r.raw}</td><td>${r.pct}%</td><td class="${cls}">${r.status}</td><td style="font-family:var(--mono);color:var(--muted)">${r.ts}</td></tr>`;
+      }).join('');
+    }
+
+    function saveReading() {
+      const { pct, status } = evalSensor(rawVal);
+      const planta = document.getElementById('plant-name').value.trim() || 'Samambaia';
+      const ts = new Date().toLocaleTimeString('pt-BR');
+      rows.unshift({ id: nextId++, planta, raw: rawVal, pct, status, ts: `Hoje ${ts}` });
+      renderTable();
+      const line = document.createElement('div');
+      line.className = 'console-line';
+      line.innerHTML = `<span style="color:#4ade80">[MySQL INSERT]</span> planta='${planta}', sensor=${rawVal}, status='${status}'`;
+      serialEl.prepend(line);
+    }
+
+    slider.addEventListener('input', () => { rawVal = Number(slider.value); updateUI(); });
+    document.getElementById('btn-water').addEventListener('click', () => { rawVal = Math.max(240, rawVal - 220); updateUI(); saveReading(); });
+    document.getElementById('btn-dry').addEventListener('click', () => { rawVal = Math.min(980, rawVal + 210); updateUI(); });
+    document.getElementById('btn-save').addEventListener('click', saveReading);
+
+    setInterval(() => {
+      const jitter = Math.max(200, Math.min(1023, rawVal + Math.round((Math.random() - 0.5) * 6)));
+      const line = document.createElement('div');
+      line.className = 'console-line';
+      line.innerHTML = `<span style="color:#38bdf8">[COM8 9600]</span> analogRead(A0) → <strong>${jitter}</strong>`;
+      serialEl.prepend(line);
+      while (serialEl.children.length > 24) serialEl.lastChild.remove();
+    }, 1400);
+
+    setInterval(() => {
+      if (document.getElementById('chk-auto').checked) saveReading();
+    }, 5000);
+
+    updateUI();
+    renderTable();
+  </script>
+</body>
+</html>

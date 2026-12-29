@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Gallery Web — Simulador Spring Boot + Google Drive API | Arthur Lima</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo-shared.css">
+  <style>
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.1rem; flex-wrap: wrap; }
+    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+    .gal-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .gal-thumb { height: 170px; background-size: cover; background-position: center; position: relative; }
+    .gal-badge {
+      position: absolute; top: 10px; right: 10px; padding: 0.22rem 0.58rem; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 700; background: rgba(15, 22, 36, 0.86);
+    }
+    .gal-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.45rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="../index.html">AL<span>.</span></a>
+      <span class="pill">DEMO · STUDIO GALLERY WEB</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="index.html">Todas as Demos</a>
+      <a class="btn" href="../index.html">← Sala 3D</a>
+      <a class="btn" href="https://sitebylari.onrender.com/" target="_blank" rel="noreferrer">Produção Live ↗</a>
+      <a class="btn btn-accent" href="https://github.com/Arthur-jonathan/studio-gallery-web" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Studio Gallery Web — MVC Spring Boot + Google Drive API</h1>
+      <p>
+        Teste a vitrine pública, desbloqueie uma <strong>galeria protegida por senha de cliente</strong> (senha demo: <code>galeria2026</code>) e teste o painel CRUD administrativo com o extrator real de IDs do Google Drive (<code>GoogleDriveService.extrairIdDoLink</code>).
+      </p>
+    </section>
+
+    <div class="tabs">
+      <button class="btn tab-btn active" data-view="public">Galerias Públicas</button>
+      <button class="btn tab-btn" data-view="client">Área do Cliente (Login)</button>
+      <button class="btn tab-btn" data-view="admin">Painel Admin (CRUD + Drive API)</button>
+    </div>
+
+    <div id="view-root"></div>
+  </main>
+
+  <script>
+    let galleries = [
+      { id: 1, titulo: 'Portfólio Filmmaker · Lari Facioli', cliente: 'Público', privada: false, senha: '', driveId: '1A2b3C4d5E6f7G8h', fotos: 42, videos: 6, capa: '../assets/lari-facioli.jpg' },
+      { id: 2, titulo: 'Casamento Arthur & Alícia', cliente: 'Arthur & Alícia', privada: true, senha: 'galeria2026', driveId: '9XyZ8WvU7TsR6QpO', fotos: 128, videos: 4, capa: '../assets/casal-arthur-alicia.jpg' },
+      { id: 3, titulo: 'Retratos Corporativos & Editorial', cliente: 'Público', privada: false, senha: '', driveId: '5MnO4PqR3StU2VwX', fotos: 35, videos: 2, capa: '../assets/arthur-lima.jpg' }
+    ];
+    let view = 'public';
+    let unlockedId = null;
+    const root = document.getElementById('view-root');
+
+    function extrairIdDoLink(input = '') {
+      const limpo = input.trim();
+      const mPasta = limpo.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+      if (mPasta) return mPasta[1];
+      const mArq = limpo.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (mArq) return mArq[1];
+      return limpo;
+    }
+
+    function render() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      if (view === 'public') {
+        root.innerHTML = `<div class="grid-cards">${galleries.map(g => `
+          <article class="gal-card">
+            <div class="gal-thumb" style="background-image:url('${g.capa}')">
+              <span class="gal-badge" style="color:${g.privada ? '#fbbf24' : '#c1f17b'}">${g.privada ? '🔒 PROTEGIDA' : '🌐 PÚBLICA'}</span>
+            </div>
+            <div class="gal-body">
+              <h3 style="margin:0;font-size:1rem;">${g.titulo}</h3>
+              <div style="font-size:0.78rem;color:var(--muted);font-family:var(--mono);">Drive ID: ${g.driveId}</div>
+              <div style="font-size:0.82rem;color:var(--muted);">${g.fotos} fotos · ${g.videos} vídeos</div>
+              <div style="margin-top:auto;padding-top:0.5rem;">
+                ${g.privada
+                  ? `<button class="btn btn-accent" data-open-priv="${g.id}">Desbloquear como Cliente →</button>`
+                  : `<span style="color:var(--ok);font-family:var(--mono);font-size:0.76rem;">✓ Aberta na vitrine pública</span>`}
+              </div>
+            </div>
+          </article>
+        `).join('')}</div>`;
+        root.querySelectorAll('[data-open-priv]').forEach(b => b.addEventListener('click', () => { view = 'client'; render(); }));
+      } else if (view === 'client') {
+        const priv = galleries.find(g => g.privada) || galleries[0];
+        if (unlockedId === priv.id) {
+          root.innerHTML = `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                <h2>🔓 Galeria Liberada: ${priv.titulo}</h2>
+                <button class="btn" id="btn-lock">Sair da Galeria</button>
+              </div>
+              <p class="card-sub">Mídias listadas via <code>GoogleDriveService.listarArquivosDaPasta("${priv.driveId}")</code>:</p>
+              <div class="grid-cards">
+                <div class="gal-card"><div class="gal-thumb" style="background-image:url('${priv.capa}')"><span class="gal-badge" style="color:#c1f17b">FOTO · RAW/JPG</span></div><div class="gal-body"><strong>IMG_0142_Highlight.jpg</strong><span style="color:var(--muted);font-size:0.76rem;">Google Drive v3 · Pronto para download</span></div></div>
+                <div class="gal-card"><div class="gal-thumb" style="background-image:url('../assets/lari-facioli.jpg')"><span class="gal-badge" style="color:#38bdf8">VÍDEO · 4K</span></div><div class="gal-body"><strong>Teaser_Oficial_4K.mp4</strong><span style="color:var(--muted);font-size:0.76rem;">Stream direto da pasta do cliente</span></div></div>
+              </div>
+            </div>
+          `;
+          document.getElementById('btn-lock').addEventListener('click', () => { unlockedId = null; render(); });
+        } else {
+          root.innerHTML = `
+            <div class="card" style="max-width:460px;">
+              <h2>Acesso Restrito · ${priv.titulo}</h2>
+              <p class="card-sub">Simulação de <code>login-galeria.html</code>. Use a senha de demonstração: <strong><code>${priv.senha || 'galeria2026'}</code></strong></p>
+              <div class="field"><label>Senha da Galeria</label><input id="cli-pass" type="password" value="galeria2026"></div>
+              <button class="btn btn-accent" id="btn-unlock">Acessar Galeria</button>
+              <div id="cli-err" style="color:var(--danger);font-size:0.8rem;margin-top:0.5rem;"></div>
+            </div>
+          `;
+          document.getElementById('btn-unlock').addEventListener('click', () => {
+            if (document.getElementById('cli-pass').value === (priv.senha || 'galeria2026')) {
+              unlockedId = priv.id; render();
+            } else {
+              document.getElementById('cli-err').textContent = 'Senha incorreta. Dica: galeria2026';
+            }
+          });
+        }
+      } else {
+        root.innerHTML = `
+          <div class="grid-cards">
+            <div class="card">
+              <h2>Nova Galeria (MVC CRUD · form.html)</h2>
+              <div class="field"><label>Título da Galeria</label><input id="ad-titulo" value="Ensaio Corporativo Tech"></div>
+              <div class="field"><label>Link da Pasta Google Drive</label><input id="ad-link" value="https://drive.google.com/drive/folders/1K9mN8pQ7rS6tU5vW"></div>
+              <div class="field"><label>Senha (opcional — deixe vazio para pública)</label><input id="ad-senha" placeholder="Ex: cliente123"></div>
+              <button class="btn btn-accent" id="btn-add-gal">Salvar Galeria &amp; Extrair ID</button>
+              <div id="ad-msg" style="margin-top:0.6rem;font-family:var(--mono);font-size:0.76rem;color:var(--accent);"></div>
+            </div>
+            <div class="card">
+              <h2>Galerias Cadastradas (${galleries.length})</h2>
+              <div style="display:flex;flex-direction:column;gap:0.55rem;">
+                ${galleries.map(g => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem;border:1px solid var(--line);border-radius:10px;background:#111a2d;gap:0.5rem;">
+                    <div><strong style="font-size:0.85rem;">${g.titulo}</strong><div style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);">ID: ${g.driveId}</div></div>
+                    <button class="btn btn-danger" style="padding:0.28rem 0.55rem;font-size:0.72rem;" data-del="${g.id}">Excluir</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-add-gal').addEventListener('click', () => {
+          const titulo = document.getElementById('ad-titulo').value.trim();
+          const link = document.getElementById('ad-link').value.trim();
+          const senha = document.getElementById('ad-senha').value.trim();
+          if (!titulo || !link) return;
+          const driveId = extrairIdDoLink(link);
+          galleries.unshift({ id: Date.now(), titulo, cliente: senha ? 'Privado' : 'Público', privada: Boolean(senha), senha, driveId, fotos: 24, videos: 3, capa: '../assets/lari-facioli.jpg' });
+          document.getElementById('ad-msg').textContent = `extrairIdDoLink() → "${driveId}" salvo com sucesso!`;
+          render();
+        });
+        root.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+          galleries = galleries.filter(x => x.id !== Number(b.dataset.del)); render();
+        }));
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; render(); }));
+    render();
+  </script>
+</body>
+</html>
