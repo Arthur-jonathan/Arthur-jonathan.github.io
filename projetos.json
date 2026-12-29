@@ -6,11 +6,25 @@
       "descricao": "Portfólio web para filmmaker com galerias de fotos e vídeos, coleções públicas e acesso protegido para clientes.",
       "imagem": "assets/lari-facioli.jpg",
       "detalhes": [
-        ["Linguagens", "Java 17, HTML, CSS e JavaScript"],
-        ["Aplicação", "Spring Boot, Thymeleaf e Docker"],
-        ["Dados", "MySQL com Spring Data JPA e mídia via Google Drive API"]
+        [
+          "Linguagens",
+          "Java 17, HTML, CSS e JavaScript"
+        ],
+        [
+          "Aplicação",
+          "Spring Boot, Thymeleaf e Docker"
+        ],
+        [
+          "Dados",
+          "MySQL com Spring Data JPA e mídia via Google Drive API"
+        ]
       ],
-      "tags": ["Java", "Spring Boot", "MySQL", "Google Drive API"],
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Google Drive API"
+      ],
       "url": "https://sitebylari.onrender.com/",
       "labelBotao": "Ver site ↗"
     },
@@ -20,11 +34,25 @@
       "descricao": "API REST completa em Java 17 e Spring Boot para gerenciamento de estacionamento, controle de vagas, registro de veículos e emissão de tickets integrada ao app Android.",
       "imagem": "assets/web/parkflow-api.svg",
       "detalhes": [
-        ["Back-end", "Java 17, Spring Boot 3, Spring Web e Validation"],
-        ["Persistência", "MySQL com Spring Data JPA e DTOs"],
-        ["Integração", "Consumida em tempo real pelo app ParkFlow Android"]
+        [
+          "Back-end",
+          "Java 17, Spring Boot 3, Spring Web e Validation"
+        ],
+        [
+          "Persistência",
+          "MySQL com Spring Data JPA e DTOs"
+        ],
+        [
+          "Integração",
+          "Consumida em tempo real pelo app ParkFlow Android"
+        ]
       ],
-      "tags": ["Java 17", "Spring Boot", "API REST", "MySQL"],
+      "tags": [
+        "Java 17",
+        "Spring Boot",
+        "API REST",
+        "MySQL"
+      ],
       "url": "https://github.com/Arthur-jonathan/parkflow-api",
       "labelBotao": "Ver repositório ↗"
     },
@@ -34,11 +62,25 @@
       "descricao": "Aplicação web full-stack em arquitetura MVC/CRUD para organização de galerias de fotos e vídeos com integração direta à Google Drive API e área de login para clientes.",
       "imagem": "assets/web/studio-gallery-web.svg",
       "detalhes": [
-        ["Aplicação", "Java 17, Spring Boot e Thymeleaf (MVC)"],
-        ["Integração", "Google Drive API v3 (listagem automática de mídia)"],
-        ["Banco de Dados", "MySQL com Spring Data JPA"]
+        [
+          "Aplicação",
+          "Java 17, Spring Boot e Thymeleaf (MVC)"
+        ],
+        [
+          "Integração",
+          "Google Drive API v3 (listagem automática de mídia)"
+        ],
+        [
+          "Banco de Dados",
+          "MySQL com Spring Data JPA"
+        ]
       ],
-      "tags": ["Java 17", "Spring Boot", "Thymeleaf", "Google Drive API"],
+      "tags": [
+        "Java 17",
+        "Spring Boot",
+        "Thymeleaf",
+        "Google Drive API"
+      ],
       "url": "https://github.com/Arthur-jonathan/studio-gallery-web",
       "labelBotao": "Ver repositório ↗"
     },
@@ -48,11 +90,25 @@
       "descricao": "Sistema IoT voltado à sustentabilidade (ESG) que integra Arduino com sensor de umidade, aplicação Java MVC/DAO e banco MySQL para monitoramento contínuo de plantas.",
       "imagem": "assets/web/smart-garden-iot.svg",
       "detalhes": [
-        ["Hardware / IoT", "Arduino (C++) e sensor analógico de umidade"],
-        ["Software", "Java (MVC, DAO, JDBC e interface Swing)"],
-        ["Dados", "Persistência de leituras em banco MySQL"]
+        [
+          "Hardware / IoT",
+          "Arduino (C++) e sensor analógico de umidade"
+        ],
+        [
+          "Software",
+          "Java (MVC, DAO, JDBC e interface Swing)"
+        ],
+        [
+          "Dados",
+          "Persistência de leituras em banco MySQL"
+        ]
       ],
-      "tags": ["Arduino", "Java", "MySQL", "IoT / ESG"],
+      "tags": [
+        "Arduino",
+        "Java",
+        "MySQL",
+        "IoT / ESG"
+      ],
       "url": "https://github.com/Arthur-jonathan/smart-garden-iot",
       "labelBotao": "Ver repositório ↗"
     },
@@ -62,10 +118,20 @@
       "descricao": "Site comemorativo criado para reunir informações da celebração, lista de presentes e confirmação de presença em uma experiência digital.",
       "imagem": "assets/casal-arthur-alicia.jpg",
       "detalhes": [
-        ["Linguagens", "HTML, CSS e JavaScript"],
-        ["Projeto", "Interface web responsiva com interações no navegador"]
+        [
+          "Linguagens",
+          "HTML, CSS e JavaScript"
+        ],
+        [
+          "Projeto",
+          "Interface web responsiva com interações no navegador"
+        ]
       ],
-      "tags": ["HTML", "CSS", "JavaScript"],
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
       "url": "https://github.com/Arthur-jonathan/casamento_Alicia-Arthur.com",
       "labelBotao": "Ver repositório ↗"
     }
@@ -77,11 +143,25 @@
       "descricao": "Aplicativo Android nativo integrado à API Spring Boot via Retrofit2 para registro de entrada/saída, histórico de movimentações e impressão de tickets em impressora térmica Bluetooth.",
       "imagem": "assets/mobile/parkflow-android.svg",
       "detalhes": [
-        ["Plataforma", "Android Studio (Java) + Retrofit2 / Gson"],
-        ["Hardware", "Impressora térmica via Bluetooth (ImpressoraHelper)"],
-        ["Integração", "Conectado ao back-end ParkFlow API"]
+        [
+          "Plataforma",
+          "Android Studio (Java) + Retrofit2 / Gson"
+        ],
+        [
+          "Hardware",
+          "Impressora térmica via Bluetooth (ImpressoraHelper)"
+        ],
+        [
+          "Integração",
+          "Conectado ao back-end ParkFlow API"
+        ]
       ],
-      "tags": ["Android", "Java", "Retrofit2", "Bluetooth"],
+      "tags": [
+        "Android",
+        "Java",
+        "Retrofit2",
+        "Bluetooth"
+      ],
       "url": "https://github.com/Arthur-jonathan/parkflow-android",
       "labelBotao": "Ver repositório ↗"
     },
@@ -91,10 +171,21 @@
       "descricao": "Aplicativo Android alinhado aos ODS da ONU com leitura de código de barras, integração à API OpenFoodFacts e avaliação de impacto ambiental e nutricional com SQLite.",
       "imagem": "assets/mobile/ecoscan.svg",
       "detalhes": [
-        ["Plataforma", "Android Studio (Java)"],
-        ["API & Banco", "OpenFoodFacts REST API + SQLite local"]
+        [
+          "Plataforma",
+          "Android Studio (Java)"
+        ],
+        [
+          "API & Banco",
+          "OpenFoodFacts REST API + SQLite local"
+        ]
       ],
-      "tags": ["Android", "Java", "SQLite", "OpenFoodFacts API"],
+      "tags": [
+        "Android",
+        "Java",
+        "SQLite",
+        "OpenFoodFacts API"
+      ],
       "url": "https://github.com/Arthur-jonathan/ecoscan-android",
       "labelBotao": "Ver repositório ↗"
     },
@@ -104,10 +195,20 @@
       "descricao": "Jogo mobile de perguntas e respostas em múltiplas activities com contagem de pontuação, ranking e assets visuais próprios.",
       "imagem": "assets/mobile/quiz-bandeiras.svg",
       "detalhes": [
-        ["Plataforma", "Android Studio (Java)"],
-        ["Recursos", "Múltiplas telas, placar e tela de ranking"]
+        [
+          "Plataforma",
+          "Android Studio (Java)"
+        ],
+        [
+          "Recursos",
+          "Múltiplas telas, placar e tela de ranking"
+        ]
       ],
-      "tags": ["Android", "Java", "UI Mobile"],
+      "tags": [
+        "Android",
+        "Java",
+        "UI Mobile"
+      ],
       "url": "https://github.com/Arthur-jonathan/quiz-bandeiras-android",
       "labelBotao": "Ver repositório ↗"
     }
@@ -119,11 +220,25 @@
       "descricao": "Formação técnica concluída no Instituto Federal de São Paulo (IFSP), abrangendo lógica de programação, eletricidade, eletrônica, CLP básico e linguagem C.",
       "imagem": "assets/diplomas/ifsp-automacao.png",
       "detalhes": [
-        ["Instituição", "Instituto Federal de São Paulo (IFSP)"],
-        ["Período", "2023 — 2024"],
-        ["Situação", "Concluído"]
+        [
+          "Instituição",
+          "Instituto Federal de São Paulo (IFSP)"
+        ],
+        [
+          "Período",
+          "2023 — 2024"
+        ],
+        [
+          "Situação",
+          "Concluído"
+        ]
       ],
-      "tags": ["IFSP", "Automação", "CLP", "Linguagem C"],
+      "tags": [
+        "IFSP",
+        "Automação",
+        "CLP",
+        "Linguagem C"
+      ],
       "url": "",
       "labelBotao": "Abrir diploma ↗"
     },
@@ -133,11 +248,25 @@
       "descricao": "Graduação tecnológica (5º semestre) na FATEC Guarulhos com foco em engenharia de software, banco de dados, UML, redes e metodologias ágeis.",
       "imagem": "assets/diplomas/fatec-ads.png",
       "detalhes": [
-        ["Instituição", "FATEC Guarulhos"],
-        ["Período", "2025 — 2027"],
-        ["Situação", "Em andamento (5º sem.)"]
+        [
+          "Instituição",
+          "FATEC Guarulhos"
+        ],
+        [
+          "Período",
+          "2025 — 2027"
+        ],
+        [
+          "Situação",
+          "Em andamento (5º sem.)"
+        ]
       ],
-      "tags": ["FATEC", "ADS", "Engenharia de Software", "SQL"],
+      "tags": [
+        "FATEC",
+        "ADS",
+        "Engenharia de Software",
+        "SQL"
+      ],
       "url": "",
       "labelBotao": "Abrir comprovante ↗"
     }
@@ -149,11 +278,24 @@
       "descricao": "Atuação prática em equipe de 11 integrantes na aplicação do framework Scrum com planejamento de sprints, divisão de tarefas e melhoria contínua.",
       "imagem": "assets/certificados/scrum-fatec.png",
       "detalhes": [
-        ["Instituição", "FATEC Guarulhos"],
-        ["Ano", "2025"],
-        ["Foco", "Scrum, entregas ágeis e gestão de processos"]
+        [
+          "Instituição",
+          "FATEC Guarulhos"
+        ],
+        [
+          "Ano",
+          "2025"
+        ],
+        [
+          "Foco",
+          "Scrum, entregas ágeis e gestão de processos"
+        ]
       ],
-      "tags": ["Scrum", "Ágil", "Processos"],
+      "tags": [
+        "Scrum",
+        "Ágil",
+        "Processos"
+      ],
       "url": "",
       "labelBotao": "Ver certificado ↗"
     },
@@ -163,10 +305,20 @@
       "descricao": "Organização de planilhas, relatórios automatizados com VBA e consultas SQL voltadas para análise de indicadores e controles internos.",
       "imagem": "assets/certificados/excel-sql.png",
       "detalhes": [
-        ["Área", "Análise de Dados e Indicadores"],
-        ["Ferramentas", "Excel, VBA e SQL"]
+        [
+          "Área",
+          "Análise de Dados e Indicadores"
+        ],
+        [
+          "Ferramentas",
+          "Excel, VBA e SQL"
+        ]
       ],
-      "tags": ["Excel / VBA", "SQL", "Indicadores"],
+      "tags": [
+        "Excel / VBA",
+        "SQL",
+        "Indicadores"
+      ],
       "url": "",
       "labelBotao": "Ver certificado ↗"
     }
