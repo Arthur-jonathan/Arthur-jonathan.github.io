@@ -3507,16 +3507,21 @@ function openDrawerForStation(stationId) {
       ${renderDetailsList(item.detalhes || [])}
       ${renderTags(item.tags || [])}
       ${
-        item.demoUrl || item.url
+        item.apkUrl || item.demoUrl || item.url
           ? `<div class="drawer-actions">
                ${
+                 item.apkUrl
+                   ? `<a class="btn-accent" href="${escapeHtml(item.apkUrl)}" target="_blank" rel="noreferrer">⬇ Baixar APK Android (.apk)</a>`
+                   : ''
+               }
+               ${
                  item.demoUrl
-                   ? `<a class="btn-accent" href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noreferrer">Testar demo interativa ▶</a>`
+                   ? `<a class="${item.apkUrl ? 'btn-outline' : 'btn-accent'}" href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noreferrer">Testar no navegador ▶</a>`
                    : ''
                }
                ${
                  item.url
-                   ? `<a class="${item.demoUrl ? 'btn-outline' : 'btn-accent'}" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.labelBotao || 'Abrir arquivo ↗')}</a>`
+                   ? `<a class="${item.apkUrl || item.demoUrl ? 'btn-outline' : 'btn-accent'}" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.labelBotao || 'Abrir arquivo ↗')}</a>`
                    : ''
                }
              </div>`
