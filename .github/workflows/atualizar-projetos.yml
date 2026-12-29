@@ -28,7 +28,7 @@ jobs:
               ? JSON.parse(fs.readFileSync(file, "utf8"))
               : { web: [], mobile: [], diplomas: [], certificados: [] };
 
-            const exts = /\.(png|jpe?g|webp|gif)$/i;
+            const exts = /\.(png|jpe?g|webp|gif|svg)$/i;
             const meta = {
               web: { tag: "Web", desc: "Projeto web adicionado automaticamente pela pasta de imagens.", btn: "Ver no GitHub ↗", url: "https://github.com/Arthur-jonathan" },
               mobile: { tag: "Mobile", desc: "Aplicativo mobile adicionado automaticamente pela pasta de imagens.", btn: "Ver no GitHub ↗", url: "https://github.com/Arthur-jonathan" },

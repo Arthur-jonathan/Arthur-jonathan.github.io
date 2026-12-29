@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07221a"/>
+      <stop offset="100%" stop-color="#112436"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1440" fill="url(#bg)"/>
+  <rect x="44" y="92" width="632" height="160" rx="28" fill="#0f2f25" stroke="#4ade80" stroke-width="2"/>
+  <text x="84" y="156" fill="#c1f17b" font-family="Segoe UI,sans-serif" font-size="44" font-weight="800">EcoScan</text>
+  <text x="84" y="208" fill="#cbd5e1" font-family="Consolas,monospace" font-size="22">OpenFoodFacts API · SQLite · ODS ONU</text>
+  <rect x="44" y="286" width="632" height="270" rx="26" fill="#0b1822" stroke="#22c55e" stroke-width="2"/>
+  <text x="360" y="346" text-anchor="middle" fill="#86efac" font-family="Consolas,monospace" font-size="22">LEITOR DE CÓDIGO DE BARRAS</text>
+  <rect x="130" y="384" width="460" height="110" rx="12" fill="#f8fafc"/>
+  <text x="360" y="454" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="44" font-weight="700">|| ||| || |||| |||</text>
+  <line x1="110" y1="438" x2="610" y2="438" stroke="#ef4444" stroke-width="4"/>
+  <rect x="44" y="590" width="632" height="360" rx="26" fill="#132533" stroke="#334155"/>
+  <text x="84" y="652" fill="#f8fafc" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700">Diagnóstico Ambiental</text>
+  <rect x="84" y="688" width="120" height="64" rx="14" fill="#16a34a"/>
+  <text x="144" y="732" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,sans-serif" font-size="34" font-weight="800">A+</text>
+  <text x="232" y="716" fill="#c1f17b" font-family="Segoe UI,sans-serif" font-size="26" font-weight="700">Baixo Impacto ESG</text>
+  <text x="232" y="750" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="22">Embalagem reciclável</text>
+  <rect x="84" y="786" width="552" height="122" rx="16" fill="#0d1b26"/>
+  <text x="112" y="836" fill="#e2e8f0" font-family="Consolas,monospace" font-size="22">Histórico salvo no SQLite</text>
+  <text x="112" y="878" fill="#86efac" font-family="Consolas,monospace" font-size="21">Android Studio · Java Nativo</text>
+</svg>

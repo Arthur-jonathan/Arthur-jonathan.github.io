@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14131c"/>
+      <stop offset="100%" stop-color="#231f33"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7c67e"/>
+      <stop offset="100%" stop-color="#c1f17b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="80" y="66" width="1440" height="584" rx="22" fill="#181622" stroke="#39344d" stroke-width="2"/>
+  <text x="130" y="136" fill="#f8fafc" font-family="Georgia,serif" font-size="38" font-weight="700">Studio Gallery</text>
+  <text x="430" y="134" fill="#94a3b8" font-family="Consolas,monospace" font-size="20">Spring Boot · Thymeleaf · MySQL · Google Drive API</text>
+  <rect x="1280" y="102" width="190" height="44" rx="22" fill="url(#gold)"/>
+  <text x="1316" y="131" fill="#14131c" font-family="Segoe UI,sans-serif" font-size="18" font-weight="800">Área do Cliente</text>
+  <rect x="130" y="180" width="420" height="420" rx="16" fill="#252236" stroke="#474161"/>
+  <rect x="154" y="204" width="372" height="250" rx="12" fill="#312c47"/>
+  <circle cx="340" cy="316" r="52" fill="#e7c67e" opacity="0.24"/>
+  <polygon points="326,292 368,316 326,340" fill="#e7c67e"/>
+  <text x="158" y="496" fill="#f8fafc" font-family="Segoe UI,sans-serif" font-size="26" font-weight="700">Ensaio &amp; Cinema 4K</text>
+  <text x="158" y="532" fill="#a7a2bd" font-family="Consolas,monospace" font-size="18">Drive Folder · 48 fotos · 6 vídeos</text>
+  <rect x="590" y="180" width="420" height="420" rx="16" fill="#252236" stroke="#474161"/>
+  <rect x="614" y="204" width="372" height="250" rx="12" fill="#28354a"/>
+  <circle cx="800" cy="316" r="52" fill="#c1f17b" opacity="0.24"/>
+  <rect x="774" y="294" width="52" height="44" rx="8" fill="none" stroke="#c1f17b" stroke-width="5"/>
+  <text x="618" y="496" fill="#f8fafc" font-family="Segoe UI,sans-serif" font-size="26" font-weight="700">Coleção Privada</text>
+  <text x="618" y="532" fill="#a7a2bd" font-family="Consolas,monospace" font-size="18">Acesso com Senha · Entrega Cliente</text>
+  <rect x="1050" y="180" width="420" height="420" rx="16" fill="#252236" stroke="#474161"/>
+  <rect x="1074" y="204" width="372" height="250" rx="12" fill="#2d3a3a"/>
+  <text x="1152" y="330" fill="#c1f17b" font-family="Consolas,monospace" font-size="34" font-weight="700">CRUD MVC</text>
+  <text x="1078" y="496" fill="#f8fafc" font-family="Segoe UI,sans-serif" font-size="26" font-weight="700">Painel Administrativo</text>
+  <text x="1078" y="532" fill="#a7a2bd" font-family="Consolas,monospace" font-size="18">Thymeleaf + Spring Data JPA</text>
+</svg>

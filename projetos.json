@@ -15,6 +15,48 @@
       "labelBotao": "Ver site ↗"
     },
     {
+      "id": "parkflow-api",
+      "titulo": "ParkFlow API — Gestão de Estacionamento",
+      "descricao": "API REST completa em Java 17 e Spring Boot para gerenciamento de estacionamento, controle de vagas, registro de veículos e emissão de tickets integrada ao app Android.",
+      "imagem": "assets/web/parkflow-api.svg",
+      "detalhes": [
+        ["Back-end", "Java 17, Spring Boot 3, Spring Web e Validation"],
+        ["Persistência", "MySQL com Spring Data JPA e DTOs"],
+        ["Integração", "Consumida em tempo real pelo app ParkFlow Android"]
+      ],
+      "tags": ["Java 17", "Spring Boot", "API REST", "MySQL"],
+      "url": "https://github.com/Arthur-jonathan/parkflow-api",
+      "labelBotao": "Ver repositório ↗"
+    },
+    {
+      "id": "studio-gallery-web",
+      "titulo": "Studio Gallery Web",
+      "descricao": "Aplicação web full-stack em arquitetura MVC/CRUD para organização de galerias de fotos e vídeos com integração direta à Google Drive API e área de login para clientes.",
+      "imagem": "assets/web/studio-gallery-web.svg",
+      "detalhes": [
+        ["Aplicação", "Java 17, Spring Boot e Thymeleaf (MVC)"],
+        ["Integração", "Google Drive API v3 (listagem automática de mídia)"],
+        ["Banco de Dados", "MySQL com Spring Data JPA"]
+      ],
+      "tags": ["Java 17", "Spring Boot", "Thymeleaf", "Google Drive API"],
+      "url": "https://github.com/Arthur-jonathan/studio-gallery-web",
+      "labelBotao": "Ver repositório ↗"
+    },
+    {
+      "id": "smart-garden-iot",
+      "titulo": "Smart Garden — Monitoramento IoT",
+      "descricao": "Sistema IoT voltado à sustentabilidade (ESG) que integra Arduino com sensor de umidade, aplicação Java MVC/DAO e banco MySQL para monitoramento contínuo de plantas.",
+      "imagem": "assets/web/smart-garden-iot.svg",
+      "detalhes": [
+        ["Hardware / IoT", "Arduino (C++) e sensor analógico de umidade"],
+        ["Software", "Java (MVC, DAO, JDBC e interface Swing)"],
+        ["Dados", "Persistência de leituras em banco MySQL"]
+      ],
+      "tags": ["Arduino", "Java", "MySQL", "IoT / ESG"],
+      "url": "https://github.com/Arthur-jonathan/smart-garden-iot",
+      "labelBotao": "Ver repositório ↗"
+    },
+    {
       "id": "casamento-arthur-alicia",
       "titulo": "Casamento Arthur & Alícia",
       "descricao": "Site comemorativo criado para reunir informações da celebração, lista de presentes e confirmação de presença em uma experiência digital.",
@@ -30,30 +72,44 @@
   ],
   "mobile": [
     {
+      "id": "parkflow-android",
+      "titulo": "ParkFlow Mobile — Estacionamento",
+      "descricao": "Aplicativo Android nativo integrado à API Spring Boot via Retrofit2 para registro de entrada/saída, histórico de movimentações e impressão de tickets em impressora térmica Bluetooth.",
+      "imagem": "assets/mobile/parkflow-android.svg",
+      "detalhes": [
+        ["Plataforma", "Android Studio (Java) + Retrofit2 / Gson"],
+        ["Hardware", "Impressora térmica via Bluetooth (ImpressoraHelper)"],
+        ["Integração", "Conectado ao back-end ParkFlow API"]
+      ],
+      "tags": ["Android", "Java", "Retrofit2", "Bluetooth"],
+      "url": "https://github.com/Arthur-jonathan/parkflow-android",
+      "labelBotao": "Ver repositório ↗"
+    },
+    {
       "id": "ecoscan",
-      "titulo": "EcoScan",
-      "descricao": "Aplicativo Android com leitura de código de barras e avaliação de impacto ambiental e saúde por categoria.",
-      "imagem": "assets/mobile/ecoscan.png",
+      "titulo": "EcoScan — Scanner Nutricional & ESG",
+      "descricao": "Aplicativo Android alinhado aos ODS da ONU com leitura de código de barras, integração à API OpenFoodFacts e avaliação de impacto ambiental e nutricional com SQLite.",
+      "imagem": "assets/mobile/ecoscan.svg",
       "detalhes": [
         ["Plataforma", "Android Studio (Java)"],
-        ["Banco", "SQLite local"]
+        ["API & Banco", "OpenFoodFacts REST API + SQLite local"]
       ],
-      "tags": ["Android", "Java", "SQLite"],
-      "url": "https://github.com/Arthur-jonathan",
-      "labelBotao": "Ver no GitHub ↗"
+      "tags": ["Android", "Java", "SQLite", "OpenFoodFacts API"],
+      "url": "https://github.com/Arthur-jonathan/ecoscan-android",
+      "labelBotao": "Ver repositório ↗"
     },
     {
       "id": "quiz-bandeiras",
       "titulo": "Quiz das Bandeiras",
-      "descricao": "Jogo mobile de perguntas e respostas em múltiplas activities com contagem de pontuação e assets visuais próprios.",
-      "imagem": "assets/mobile/quiz-bandeiras.png",
+      "descricao": "Jogo mobile de perguntas e respostas em múltiplas activities com contagem de pontuação, ranking e assets visuais próprios.",
+      "imagem": "assets/mobile/quiz-bandeiras.svg",
       "detalhes": [
         ["Plataforma", "Android Studio (Java)"],
-        ["Recursos", "Múltiplas telas e controle de pontuação"]
+        ["Recursos", "Múltiplas telas, placar e tela de ranking"]
       ],
       "tags": ["Android", "Java", "UI Mobile"],
-      "url": "https://github.com/Arthur-jonathan",
-      "labelBotao": "Ver no GitHub ↗"
+      "url": "https://github.com/Arthur-jonathan/quiz-bandeiras-android",
+      "labelBotao": "Ver repositório ↗"
     }
   ],
   "diplomas": [
@@ -74,12 +130,12 @@
     {
       "id": "diploma-fatec-ads",
       "titulo": "Tecnólogo em Análise e Desenvolvimento de Sistemas",
-      "descricao": "Graduação tecnológica em andamento na FATEC Guarulhos com foco em engenharia de software, banco de dados, UML e metodologias ágeis.",
+      "descricao": "Graduação tecnológica (5º semestre) na FATEC Guarulhos com foco em engenharia de software, banco de dados, UML, redes e metodologias ágeis.",
       "imagem": "assets/diplomas/fatec-ads.png",
       "detalhes": [
         ["Instituição", "FATEC Guarulhos"],
         ["Período", "2025 — 2027"],
-        ["Situação", "Em andamento"]
+        ["Situação", "Em andamento (5º sem.)"]
       ],
       "tags": ["FATEC", "ADS", "Engenharia de Software", "SQL"],
       "url": "",

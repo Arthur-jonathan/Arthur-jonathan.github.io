@@ -133,11 +133,14 @@ body {
 }
 
 .hud-links .nav-contact,
-.lamp-toggle {
+.lamp-toggle,
+.mood-toggle {
   padding: 0.45rem 0.82rem;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: rgba(24, 32, 50, 0.88);
+  background: rgba(18, 25, 40, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--text);
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -150,8 +153,10 @@ body {
   color: var(--warm);
 }
 
-.lamp-toggle:hover {
+.lamp-toggle:hover,
+.mood-toggle:hover {
   border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Pins nítidos sem blur de subpixel */
@@ -509,7 +514,8 @@ body {
 @media (max-width: 760px) {
   .hud-status,
   .scene-hint,
-  .lamp-toggle {
+  .lamp-toggle,
+  .mood-toggle {
     display: none;
   }
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1440" fill="url(#bg)"/>
+  <text x="360" y="138" text-anchor="middle" fill="#c1f17b" font-family="Consolas,monospace" font-size="24" font-weight="700">ANDROID GAME · JAVA</text>
+  <text x="360" y="196" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,sans-serif" font-size="44" font-weight="800">Quiz das Bandeiras</text>
+  <rect x="74" y="250" width="572" height="310" rx="28" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <rect x="150" y="294" width="420" height="222" rx="16" fill="#009c3b"/>
+  <polygon points="360,318 534,405 360,492 186,405" fill="#ffdf00"/>
+  <circle cx="360" cy="405" r="56" fill="#002776"/>
+  <rect x="74" y="600" width="572" height="84" rx="18" fill="#166534" stroke="#4ade80" stroke-width="2"/>
+  <text x="360" y="652" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700">A) Brasil ✓</text>
+  <rect x="74" y="704" width="572" height="84" rx="18" fill="#1e293b" stroke="#334155"/>
+  <text x="360" y="756" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="28">B) Argentina</text>
+  <rect x="74" y="808" width="572" height="84" rx="18" fill="#1e293b" stroke="#334155"/>
+  <text x="360" y="860" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="28">C) Portugal</text>
+  <rect x="74" y="924" width="572" height="90" rx="20" fill="#0b1220" stroke="#c1f17b" stroke-width="2"/>
+  <text x="360" y="980" text-anchor="middle" fill="#c1f17b" font-family="Consolas,monospace" font-size="26" font-weight="700">RANKING · PONTUAÇÃO: 950 PTS</text>
+</svg>
